@@ -1,0 +1,104 @@
+.scrollTopBtn {
+    @include position(fixed, $right: -100px, $bottom: $com-spacing-3);
+    @include flex;
+    width: 44px;
+    height: 44px;
+    border: $zero;
+    z-index: 998;
+    border-radius: 5px;
+    background: $red;
+    cursor: pointer;
+    opacity: 0;
+    @include transition(all 0.5s ease-in-out 0s);
+    @media (max-width: 999px) {
+        display: $none;
+    }
+    &.show {
+        right: $com-spacing-3;
+        opacity: 1;
+    }
+    &:hover {
+        // background: $blue;
+    }
+    svg {
+        @include rotate(90deg);
+        width: 15px;
+        height: 15px;
+        path {
+            fill: $white;
+        }
+    }
+}
+
+.footer {
+    position: relative;
+    width: $fullwidth;
+    background: $dark url(../images/background.png) no-repeat fixed center center/cover;
+    padding-top: $com-spacing-7;
+    .rowbox {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $com-spacing-6;
+        @media (max-width: 999px) {
+            display: block;
+        }
+    }
+    .logo {
+        @media (max-width: 999px) {
+            text-align: center;
+        }
+        img {
+            max-width: 100px;
+            @media (max-width: 999px) {
+                max-width: 140px;
+            }
+        }
+    }
+    .social {
+        justify-content: end;
+        @media (max-width: 999px) {
+            justify-content: center;
+            margin-top: $com-spacing-6;
+        }
+    }
+    .navmenu {
+        @include flex;
+        gap: $com-spacing-6;
+        @media (max-width: 999px) {
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: $com-spacing-6;
+        }
+        a {
+            @include hyprlink;
+            @media (max-width: 999px) {
+                text-align: center;
+            }
+        }
+    }
+    .copyright {
+        @include flex;
+        width: $fullwidth;
+        padding: $com-spacing-4 $zero;
+        border-top: 1px solid #ffffff57;
+        margin-top: $com-spacing-7;
+        p {
+            display: flex;
+            align-items: center;
+            color: #c9c9c9;
+            font-size: 14px;
+            @media (max-width: 999px) {}
+        }
+    }
+    &.site-footer {
+        .navmenu {
+            @include flex;
+            flex-wrap: wrap;
+            gap: $com-spacing-5;
+            margin-top: $com-spacing-7;
+        }
+        .social {
+            margin-top: $com-spacing-7;
+        }
+    }
+}
