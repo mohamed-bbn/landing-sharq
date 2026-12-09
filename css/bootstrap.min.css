@@ -839,17 +839,16 @@ progress {
     }
 } */
 
-
-/* @media (min-width:1600px) {
+@media (min-width:1600px) {
     .container,
     .container-lg,
     .container-md,
     .container-sm,
     .container-xl,
     .container-xxl {
-        max-width: 1540px
+        max-width: 1439px
     }
-} */
+}
 
 :root {
     --bs-breakpoint-xs: 0;

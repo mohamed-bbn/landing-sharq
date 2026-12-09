@@ -7,7 +7,7 @@
     text-decoration: $none;
     list-style: $none;
     color: $colortext;
-    font: normal 400 16px/28px "Poppins", sans-serif;
+    font: normal 400 14px/28px 'IBM Plex Sans Arabic', sans-serif
 }
 
 @mixin position($position, $top: null, $right: null, $bottom: null, $left: null) {
@@ -83,33 +83,15 @@
     gap: $com-spacing-1;
     text-align: center;
     background: $red;
-    border-radius: 60px;
-    font-weight: 500;
+    border-radius: 6px;
+    font-weight: 700;
     white-space: nowrap;
-    text-transform: capitalize;
     @include transition(all 0.5s ease-in-out 0s);
     cursor: pointer;
     padding: $com-spacing-2 $com-spacing-6;
     @media (max-width: 999px) {}
-    &::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(0deg, transparent, transparent 30%, #ffffff36);
-        transform: rotate(-45deg);
-        transition: all 0.5s ease;
-        opacity: 0;
-    }
     &:hover {
-        // transform: scale(1.05);
-        box-shadow: 0 0 20px #e8364661;
-        &::before {
-            opacity: 1;
-            transform: rotate(-45deg) translateY(140%);
-        }
+        background: #c91320;
     }
     &:focus {
         outline: $none;
@@ -213,15 +195,13 @@
 }
 
 @mixin title {
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 700;
     line-height: 150%;
-    color: $blak;
-    text-transform: capitalize;
+    color: #1C2434;
     // overflow: hidden;
     @media (max-width: 999px) {
-        font-size: 24px;
-        font-weight: 600;
+        font-size: 20px;
         br {
             display: none;
         }

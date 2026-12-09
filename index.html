@@ -3,11 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>مجموعة دار الشرق</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <!-- <link rel="stylesheet" href="css/home-rtl.css"> -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#areas">
+                <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
+            </a>
+            <div class="menu-drawer" id="mainMenuDrawer">
+                <!-- Mobile Drawer Header (Logo + Close) -->
+                <div class="menu-drawer-header">
+                    <a class="navbar-brand" href="#areas">
+                        <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
+                    </a>
+                    <button type="button" class="btn text-white p-1 border-0 shadow-none" id="closeDrawerBtn" aria-label="إغلاق القائمة">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Single Nav Links List (Centered on Desktop) -->
+                <nav class="menu-body">
+                    <a class="nav-link nav-link-custom active" href="#areas">ما الذي يقيسه</a>
+                    <a class="nav-link nav-link-custom" href="#features">نتيجتك التقنية</a>
+                    <a class="nav-link nav-link-custom" href="#experience">لماذا الشرق</a>
+                    <a class="nav-link nav-link-custom" href="#faq">الأسئلة الشائعة</a>
+                </nav>
+                <a href="assessment-results.html" class="bottom ers-des">ابدأ التقييم</a>
+            </div>
+            <div class="menu-backdrop" id="menuBackdrop"></div>
+            <div class="itemaction">
+                <a href="en/index.html" class="lang-switch">EN</a>
+                <button class="iconmenu" type="button" id="openDrawerBtn" aria-label="فتح القائمة">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <a href="assessment-results.html" class="bottom">ابدأ التقييم</a>
+            </div>
+    </nav>
+    <!-- 1. Hero Section -->
+
+
+    <section id="hero" class="hero-section">
+        <div class="container">
+
+            <div class="item">
+                <span class="eyebrow-line-badge">تقييم مجاني للموقع · 8 أسئلة · دقيقتان</span>
+                <h1 class="title">هل يساعد موقعك أعمالك على النمو أم أنه مجرد حضور على الإنترنت؟</h1>
+                <p class="hero-desc">
+                    أجب عن 8 أسئلة مركزة واحصل على مؤشر عملي لنمو موقعك من 100، مع أهم 3 مجالات تستحق اهتمامك أولاً.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="assessment-results.html" class="bottom">
+                       ← ابدأ التقييم الآن
+                    </a>
+                    <a href="#" class="text-link">شاهد ما الذي نقيسه</a>
+                </div>
+                <div class="hero-note">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M5.99999 7.99989L7.33319 9.33327L9.99959 6.66651M13.3326 8.66688C13.3326 12.0003 10.9995 13.667 8.22644 14.6337C8.08123 14.683 7.92349 14.6806 7.77981 14.6271C5.00009 13.667 2.66699 12.0003 2.66699 8.66688V4.00006C2.66699 3.82324 2.73722 3.65367 2.86223 3.52864C2.98725 3.40361 3.1568 3.33337 3.33359 3.33337C4.66679 3.33337 6.33329 2.53335 7.49318 1.51998C7.6344 1.39931 7.81405 1.33301 7.99979 1.33301C8.18554 1.33301 8.36519 1.39931 8.50641 1.51998C9.67296 2.54001 11.3328 3.33337 12.666 3.33337C12.8428 3.33337 13.0123 3.40361 13.1373 3.52864C13.2624 3.65367 13.3326 3.82324 13.3326 4.00006V8.66688Z" stroke-width="2" stroke-linecap="round" stroke="#42D8FF"/>
+                        </svg>
+                    <span>نتيجة مجانية · دون عرض بيعي · لا يوجد أي التزام بالتعاقد</span>
+                </div>
+            </div>
+            <!-- ENd item -->
+
+
+            <div class="item d-flex justify-content-center align-items-center">
+                <div class="inner">
+                    <div class="floating-score-badge badge-top-right">
+                        <span class="badge-label">  تجربة الهاتف</span>
+                        <span class="badge-num">76</span>
+                    </div>
+                    <div class="floating-score-badge badge-mid-left">
+                        <span class="badge-label">  الموثوقية التقنية</span>
+                        <span class="badge-num">86</span>
+                    </div>
+                    <div class="floating-score-badge badge-bottom-right">
+                        <span class="badge-label">  الظهور في البحث</span>
+                        <span class="badge-num">78</span>
+                    </div>
+                    <img loading="lazy" src="images/slide.gif" alt="الشرق">
+                </div>
+            </div>
+            <!-- ENd item -->
+
+        </div>
+    </section>
+    <!-- 1. Hero Section -->
+
+    <section id="problem" class="problem-section">
+        <div class="container">
+            <div class="item">
+                <span class="eyebrow-line-badge">الفجوة الخفية</span>
+                <h2 class="title">قد يبدو موقعك رائعاً، ومع ذلك لا يحقق ما هو مطلوب منه بصمت</h2>
+                <p class="text">
+                    قد تعمل الصفحات والروابط من دون مشكلة ظاهرة، ومع ذلك يغادر الزائر قبل أن يفهم العرض، أو يجد المعلومة المناسبة، أو يعرف الخطوة التالية. هذه الفرص الضائعة لا تظهر عادة كأخطاء واضحة. يساعدك هذا التقييم على اكتشافها.
+                </p>
+            </div>
+            <!-- End item -->
+
+            <div class="item-number">
+                <div class="w-100">
+                    <div class="stat-number-red">6</div>
+                    <div class="stat-label-dark">مجالات مترابطة</div>
+                </div>
+            </div>
+            <!-- End item-number -->
+
+        </div>
+    </section>
+    <!-- 2. Section -->
+
+    <section id="areas" class="areas-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="eyebrow-line-badge">التقييم</span>
+                <h2 class="title text-center">6 مجالات تقنية. 8 أسئلة. نتيجة عملية واحدة.</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">01</span>
+                        <h3 class="title">تجربة المستخدم والجوال</h3>
+                        <p class="area-desc">مدى سهولة تصفح الموقع وسرعة استجابته على الهواتف الذكية ومختلف الشاشات.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">02</span>
+                        <h3 class="title">الظهور في محركات البحث</h3>
+                        <p class="area-desc">جاهزية البنية التقنية للموقع لتصدر نتائج البحث وجذب زيارات مجانية مستهدفة.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">03</span>
+                        <h3 class="title">السرعة والأداء التقني</h3>
+                        <p class="area-desc">سرعة تحميل الصفحات وكفاءة الخوادم لضمان عدم مغادرة الزوار بسبب البطء.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">04</span>
+                        <h3 class="title">سهولة الاستخدام والوصول</h3>
+                        <p class="area-desc">وضوح القوائم وسلاسة رحلة العميل من لحظة الدخول وحتى إتمام الطلب أو التواصل.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">05</span>
+                        <h3 class="title">الأمان وحماية البيانات</h3>
+                        <p class="area-desc">توافر شهادات الحماية الأساسية وبروتوكولات الأمان التي تعزز ثقة الزوار ومحركات البحث.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="area-card">
+                        <span class="area-num">06</span>
+                        <h3 class="title">هيكلية المحتوى والتحويل</h3>
+                        <p class="area-desc">فعالية الرسائل التسويقية وأزرار اتخاذ القرار في تحويل الزائر العادي إلى عميل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 3. Section -->
+
+    <section id="features" class="dark-feature-section nav-target-section">
+        <div class="container">
+            <div class="item">
+                <span class="eyebrow-line-badge">نتيجتك</span>
+                <h2 class="title">نقطة بداية واضحة، لا مجرد درجة عامة.</h2>
+                <p class="text">
+                    ستحصل على نتيجتك، وتشخيص تقني مختصر، وأهم 3 مجالات للمعالجة. هذا تقييم ذاتي عملي، ولا يحل محل التدقيق التقني الشامل.
+                </p>
+                <a href="assessment-results.html " class="bottom">
+                  ابدأ التقييم 
+                   ←
+                </a>
+            </div>
+            <!-- ENd item -->
+
+            <div class="item">
+                <ol class="list-card">
+                    <li>نتيجة من 100</li>
+                    <li>فئة أداء متوازنة</li>
+                    <li>أهم 3 مجالات للمعالجة</li>
+                    <li>خطوة تالية عملية</li>
+                </ol>
+            </div>
+            <!-- ENd item -->
+        </div>
+    </section>
+    <!-- 4. Section -->
+
+    <section id="experience" class="experience-section nav-target-section">
+        <div class="container">
+            <div class="item">
+                <span class="eyebrow-line-badge">  لماذا الشرق للحلول التقنية</span>
+                <h2 class="title">فهم محلي وخبرة تقنية عملية.</h2>
+                <p class="text">
+                    الشرق للحلول التقنية جزء من مجموعة دار الشرق. نطوّر مواقع ومنصات رقمية وأنظمة أعمال للمؤسسات التي تحتاج إلى تقنية مرتبطة بأهدافها الفعلية، مستندين إلى 40 عاماً من الخبرة المؤسسية في قطر.
+                </p>
+                <ul class="trust-pills">
+                    <li>تجارب رقمية ثنائية اللغة</li>
+                    <li>تقنية مرتبطة بأهداف الأعمال</li>
+                    <li> خبرة مؤسسية محلية</li>
+                </ul>
+            </div>
+            <!-- End item -->
+
+            <div class="item-number">
+                <div class="w-100">
+                    <span class="sharq-group">مجموعة دار الشرق</span>
+                    <h3 class="title"> 40 عاماً</h3>
+                    <p class="text"> من الخبرة المؤسسية في قطر</p>
+                </div>
+            </div>
+            <!-- End item-number -->
+
+        </div>
+    </section>
+    <!-- 5. Section -->
+
+    <section id="faq" class="faq-section nav-target-section">
+        <div class="container">
+            <span class="eyebrow-line-badge">أسئلة شائعة</span>
+            <h2 class="title text-center">قبل أن تبدأ</h2>
+            <div class="faq-list">
+                <div class="faq-card">
+                    <div class="faq-header">
+                        <span>هل التقييم مجاني حقاً؟</span>
+                        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L4.5 4.5L8 1" stroke-width="2" stroke-linecap="round" stroke="#8D9CB0"/>
+                        </svg>
+                    </div>
+                    <div class="faq-body">
+                        نعم. التقييم والنتيجة التي تظهر على الشاشة مجانيان.
+                    </div>
+                </div>
+                <!-- ENd faq-card -->
+                <div class="faq-card">
+                    <div class="faq-header">
+                        <span> هل يجب أن أحجز استشارة؟</span>
+                        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L4.5 4.5L8 1" stroke-width="2" stroke-linecap="round" stroke="#8D9CB0"/>
+                        </svg>
+                    </div>
+                    <div class="faq-body" style="display: none;">
+                        لا. ستظهر نتيجتك سواء اخترت التحدث مع فريقنا أم لا.
+                    </div>
+                </div>
+                <!-- ENd faq-card -->
+                <div class="faq-card">
+                    <div class="faq-header">
+                        <span>كيف يتم احتساب النتيجة؟</span>
+                        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L4.5 4.5L8 1" stroke-width="2" stroke-linecap="round" stroke="#8D9CB0"/>
+                        </svg>
+                    </div>
+                    <div class="faq-body" style="display: none;">
+                        يحدد السؤال الأول المسار المناسب. وبالنسبة للمواقع المنشورة، يبلغ مجموع أسئلة الأداء السبعة 100 نقطة موزعة على 6 مجالات. وتُوحّد نتائج المجالات لتكون المقارنة عادلة رغم اختلاف أوزان الأسئلة.
+                    </div>
+                </div>
+                <!-- ENd faq-card -->
+                <div class="faq-card">
+                    <div class="faq-header">
+                        <span>هل هذا تدقيق تقني شامل؟</span>
+                        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L4.5 4.5L8 1" stroke-width="2" stroke-linecap="round" stroke="#8D9CB0"/>
+                        </svg>
+                    </div>
+                    <div class="faq-body">
+                        لا. هو تقييم ذاتي منظم يساعد على تحديد الأولويات. أما التدقيق الشامل فيتطلب مراجعة الموقع وبيانات التحليل والإعدادات التقنية مباشرة.
+                    </div>
+                </div>
+                <!-- ENd faq-card -->
+                <div class="faq-card">
+                    <div class="faq-header">
+                        <span>ماذا يحدث لبياناتي؟</span>
+                        <svg width="9" height="6" viewBox="0 0 9 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L4.5 4.5L8 1" stroke-width="2" stroke-linecap="round" stroke="#8D9CB0"/>
+                        </svg>
+                    </div>
+                    <div class="faq-body">
+                        نستخدمها لتخصيص نتيجتك وإرسالها. ولا نتصل بك إلا إذا طلبت التواصل أو حجزت استشارة.
+                    </div>
+                </div>
+                <!-- ENd faq-card -->
+            </div>
+        </div>
+    </section>
+    <!-- 6. Section -->
+
+
+
+    <script src="js/jquery.js "></script>
+    <script src="js/bootstrap.min.js "></script>
+    <script src="js/plugin.js "></script>
 </body>
 
 </html>
