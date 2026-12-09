@@ -90,4 +90,20 @@ $(window).on("load", function() {
     $(window).on('scroll', updateActiveNavOnScroll);
     updateActiveNavOnScroll();
 
+
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 800) {
+            $('.scrollTopBtn').addClass('show');
+        } else {
+            $('.scrollTopBtn').removeClass('show');
+        }
+    });
+
+    $('.scrollTopBtn').click(function() {
+        $('html, body').animate({ scrollTop: 0 }, 800);
+        return false;
+    });
+
+
+
 }); // END window.load

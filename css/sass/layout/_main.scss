@@ -113,7 +113,6 @@
          .area-desc {}
      }
  }
- /* Section 4: Dark Checklist Section */
  
  .dark-feature-section {
      display: flex;
@@ -366,6 +365,45 @@
              display: none;
              padding: $zero 18px 18px 18px;
              font-size: 0.92rem;
+         }
+     }
+ }
+ 
+ .bottom-cta-section {
+     display: flex;
+     align-items: center;
+     min-height: 260px;
+     background: linear-gradient(90deg, #061327 0%, #0A2040 100%);
+     @media (max-width: 999px) {}
+     .container {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: $com-spacing-7;
+         @media (max-width: 767px) {
+             display: block;
+         }
+     }
+     .title {
+         color: $white;
+         @media (max-width: 767px) {
+             text-align: center;
+         }
+     }
+     .text {
+         margin-top: $com-spacing-3;
+         color: #FFFFFFB3;
+         @media (min-width: 1600px) {
+             font-size: 16px;
+         }
+         @media (max-width: 767px) {
+             text-align: center;
+         }
+     }
+     .bottom {
+         @media (max-width: 767px) {
+             width: $fullwidth;
+             margin-top: $com-spacing-6;
          }
      }
  }

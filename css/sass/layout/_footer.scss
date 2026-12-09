@@ -30,75 +30,59 @@
     }
 }
 
-.footer {
-    position: relative;
-    width: $fullwidth;
-    background: $dark url(../images/background.png) no-repeat fixed center center/cover;
-    padding-top: $com-spacing-7;
-    .rowbox {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: $com-spacing-6;
-        @media (max-width: 999px) {
+.footer-section {
+    background: $dark;
+    padding-top: $com-spacing-9;
+    @media (max-width: 767px) {
+        padding-top: $com-spacing-8;
+    }
+    .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @media (max-width: 767px) {
             display: block;
         }
-    }
-    .logo {
-        @media (max-width: 999px) {
-            text-align: center;
-        }
-        img {
-            max-width: 100px;
-            @media (max-width: 999px) {
-                max-width: 140px;
+        .brand {
+            @media (max-width: 767px) {
+                text-align: center;
+            }
+            img {
+                max-width: 185px;
+            }
+            .text {
+                margin-top: $com-spacing-4;
+                color: #8D9CB0;
+                @media (max-width: 767px) {
+                    margin-top: $com-spacing-5;
+                    text-align: center;
+                }
             }
         }
-    }
-    .social {
-        justify-content: end;
-        @media (max-width: 999px) {
-            justify-content: center;
-            margin-top: $com-spacing-6;
-        }
-    }
-    .navmenu {
-        @include flex;
-        gap: $com-spacing-6;
-        @media (max-width: 999px) {
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: $com-spacing-6;
-        }
-        a {
-            @include hyprlink;
-            @media (max-width: 999px) {
-                text-align: center;
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: $com-spacing-3;
+            @media (max-width: 767px) {
+                justify-content: center;
+                margin-top: $com-spacing-7;
+            }
+            a {
+                color: #8D9CB0;
+                font-size: 13px;
+                @include transition(all 0.5s ease-in-out 0s);
+                &:hover {
+                    color: $white;
+                }
             }
         }
     }
     .copyright {
-        @include flex;
-        width: $fullwidth;
         padding: $com-spacing-4 $zero;
-        border-top: 1px solid #ffffff57;
-        margin-top: $com-spacing-7;
-        p {
-            display: flex;
-            align-items: center;
-            color: #c9c9c9;
-            font-size: 14px;
-            @media (max-width: 999px) {}
-        }
-    }
-    &.site-footer {
-        .navmenu {
-            @include flex;
-            flex-wrap: wrap;
-            gap: $com-spacing-5;
-            margin-top: $com-spacing-7;
-        }
-        .social {
-            margin-top: $com-spacing-7;
-        }
+        text-align: center;
+        color: #8D9CB0;
+        font-size: 13px;
+        border-top: 1px solid #FFFFFF26;
+        margin-top: 40px;
     }
 }
