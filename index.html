@@ -6,59 +6,60 @@
     <title>مجموعة دار الشرق</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <!-- <link rel="stylesheet" href="css/home-rtl.css"> -->
+    <!-- <link rel="stylesheet" href="css/home-ltr.css"> -->
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
 
-    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <header class="header">
         <div class="container">
-            <a class="navbar-brand" href="#areas">
+            <a class="navbar-brand" href="#hero">
                 <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
             </a>
-            <div class="menu-drawer" id="mainMenuDrawer">
+            <div class="menu-drawer">
                 <!-- Mobile Drawer Header (Logo + Close) -->
                 <div class="menu-drawer-header">
-                    <a class="navbar-brand" href="#areas">
+                    <a class="navbar-brand" href="#hero">
                         <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
                     </a>
-                    <button type="button" class="btn text-white p-1 border-0 shadow-none" id="closeDrawerBtn" aria-label="إغلاق القائمة">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="closeDrawerBtn" aria-label="إغلاق القائمة">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
-                    </button>
+                    </span>
                 </div>
 
                 <!-- Single Nav Links List (Centered on Desktop) -->
                 <nav class="menu-body">
-                    <a class="nav-link nav-link-custom active" href="#areas">ما الذي يقيسه</a>
-                    <a class="nav-link nav-link-custom" href="#features">نتيجتك التقنية</a>
-                    <a class="nav-link nav-link-custom" href="#experience">لماذا الشرق</a>
-                    <a class="nav-link nav-link-custom" href="#faq">الأسئلة الشائعة</a>
+                    <a href="#hero" class="nav-link active">ما الذي يقيسه</a>
+                    <a href="#features" class="nav-link">نتيجتك التقنية</a>
+                    <a href="#experience" class="nav-link">لماذا الشرق</a>
+                    <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
                 </nav>
                 <a href="assessment-results.html" class="bottom ers-des">ابدأ التقييم</a>
             </div>
-            <div class="menu-backdrop" id="menuBackdrop"></div>
+            <!-- End menu-drawer -->
             <div class="itemaction">
                 <a href="en/index.html" class="lang-switch">EN</a>
-                <button class="iconmenu" type="button" id="openDrawerBtn" aria-label="فتح القائمة">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <span class="iconmenu" aria-label="فتح القائمة">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
-                </button>
+                </span>
                 <a href="assessment-results.html" class="bottom">ابدأ التقييم</a>
             </div>
-    </nav>
-    <!-- 1. Hero Section -->
-
+            <!-- End itemaction -->
+            <span class="overlay"></span>
+        </div>
+    </header>
+    <!-- ENd header -->
 
     <section id="hero" class="hero-section">
         <div class="container">
@@ -71,7 +72,7 @@
                 </p>
                 <div class="hero-cta-group">
                     <a href="assessment-results.html" class="bottom">
-                       ← ابدأ التقييم الآن
+                        <span>← </span>ابدأ التقييم الآن
                     </a>
                     <a href="#" class="text-link">شاهد ما الذي نقيسه</a>
                 </div>
@@ -108,7 +109,7 @@
     </section>
     <!-- 1. Hero Section -->
 
-    <section id="problem" class="problem-section">
+    <section class="fields-section">
         <div class="container">
             <div class="item">
                 <span class="eyebrow-line-badge">الفجوة الخفية</span>
@@ -131,62 +132,57 @@
     </section>
     <!-- 2. Section -->
 
-    <section id="areas" class="areas-section">
+    <section class="areas-section">
         <div class="container">
             <div class="text-center mb-5">
                 <span class="eyebrow-line-badge">التقييم</span>
                 <h2 class="title text-center">6 مجالات تقنية. 8 أسئلة. نتيجة عملية واحدة.</h2>
             </div>
 
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">01</span>
-                        <h3 class="title">تجربة المستخدم والجوال</h3>
-                        <p class="area-desc">مدى سهولة تصفح الموقع وسرعة استجابته على الهواتف الذكية ومختلف الشاشات.</p>
-                    </div>
+            <div class="rowbox">
+                <div class="area-card">
+                    <span class="area-num">01</span>
+                    <h3 class="title">تجربة المستخدم والجوال</h3>
+                    <p class="area-desc">مدى سهولة تصفح الموقع وسرعة استجابته على الهواتف الذكية ومختلف الشاشات.</p>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">02</span>
-                        <h3 class="title">الظهور في محركات البحث</h3>
-                        <p class="area-desc">جاهزية البنية التقنية للموقع لتصدر نتائج البحث وجذب زيارات مجانية مستهدفة.</p>
-                    </div>
+                <!-- End area-card -->
+                <div class="area-card">
+                    <span class="area-num">02</span>
+                    <h3 class="title">الظهور في محركات البحث</h3>
+                    <p class="area-desc">جاهزية البنية التقنية للموقع لتصدر نتائج البحث وجذب زيارات مجانية مستهدفة.</p>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">03</span>
-                        <h3 class="title">السرعة والأداء التقني</h3>
-                        <p class="area-desc">سرعة تحميل الصفحات وكفاءة الخوادم لضمان عدم مغادرة الزوار بسبب البطء.</p>
-                    </div>
+                <!-- End area-card -->
+                <div class="area-card">
+                    <span class="area-num">03</span>
+                    <h3 class="title">السرعة والأداء التقني</h3>
+                    <p class="area-desc">سرعة تحميل الصفحات وكفاءة الخوادم لضمان عدم مغادرة الزوار بسبب البطء.</p>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">04</span>
-                        <h3 class="title">سهولة الاستخدام والوصول</h3>
-                        <p class="area-desc">وضوح القوائم وسلاسة رحلة العميل من لحظة الدخول وحتى إتمام الطلب أو التواصل.</p>
-                    </div>
+                <!-- End area-card -->
+                <div class="area-card">
+                    <span class="area-num">04</span>
+                    <h3 class="title">سهولة الاستخدام والوصول</h3>
+                    <p class="area-desc">وضوح القوائم وسلاسة رحلة العميل من لحظة الدخول وحتى إتمام الطلب أو التواصل.</p>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">05</span>
-                        <h3 class="title">الأمان وحماية البيانات</h3>
-                        <p class="area-desc">توافر شهادات الحماية الأساسية وبروتوكولات الأمان التي تعزز ثقة الزوار ومحركات البحث.</p>
-                    </div>
+                <!-- End area-card -->
+                <div class="area-card">
+                    <span class="area-num">05</span>
+                    <h3 class="title">الأمان وحماية البيانات</h3>
+                    <p class="area-desc">توافر شهادات الحماية الأساسية وبروتوكولات الأمان التي تعزز ثقة الزوار ومحركات البحث.</p>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="area-card">
-                        <span class="area-num">06</span>
-                        <h3 class="title">هيكلية المحتوى والتحويل</h3>
-                        <p class="area-desc">فعالية الرسائل التسويقية وأزرار اتخاذ القرار في تحويل الزائر العادي إلى عميل.</p>
-                    </div>
+                <!-- End area-card -->
+                <div class="area-card">
+                    <span class="area-num">06</span>
+                    <h3 class="title">هيكلية المحتوى والتحويل</h3>
+                    <p class="area-desc">فعالية الرسائل التسويقية وأزرار اتخاذ القرار في تحويل الزائر العادي إلى عميل.</p>
                 </div>
+                <!-- End area-card -->
             </div>
+
         </div>
     </section>
     <!-- 3. Section -->
 
-    <section id="features" class="dark-feature-section nav-target-section">
+    <section id="features" class="feature-section">
         <div class="container">
             <div class="item">
                 <span class="eyebrow-line-badge">نتيجتك</span>
@@ -196,7 +192,7 @@
                 </p>
                 <a href="assessment-results.html " class="bottom">
                   ابدأ التقييم 
-                   ←
+                  <span> ←</span>
                 </a>
             </div>
             <!-- ENd item -->
@@ -214,7 +210,7 @@
     </section>
     <!-- 4. Section -->
 
-    <section id="experience" class="experience-section nav-target-section">
+    <section id="experience" class="experience-section">
         <div class="container">
             <div class="item">
                 <span class="eyebrow-line-badge">  لماذا الشرق للحلول التقنية</span>
@@ -243,7 +239,7 @@
     </section>
     <!-- 5. Section -->
 
-    <section id="faq" class="faq-section nav-target-section">
+    <section id="faq" class="faq-section">
         <div class="container">
             <span class="eyebrow-line-badge">أسئلة شائعة</span>
             <h2 class="title text-center">قبل أن تبدأ</h2>
@@ -322,7 +318,7 @@
 
             <a href="assessment-results.html" class="bottom">
                 ابدأ التقييم
-                ←
+               <span> ←</span>
             </a>
 
         </div>
@@ -337,9 +333,9 @@
                     <p class="text">منصات رقمية مصممة لتحقيق نمو قابل للقياس.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="#">سياسة الخصوصية</a>
-                    <a href="#">الشروط والأحكام</a>
-                    <a href="#">تواصل معنا</a>
+                    <a href="privacy-policy.html">سياسة الخصوصية</a>
+                    <a href="terms-Conditions.html">الشروط والأحكام</a>
+                    <a href="contact.html">تواصل معنا</a>
                 </div>
             </div>
             <!-- End item -->

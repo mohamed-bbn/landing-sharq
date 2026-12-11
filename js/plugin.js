@@ -1,35 +1,81 @@
 $(window).on("load", function() {
 
-
-    const $drawer = $('#mainMenuDrawer');
-    const $backdrop = $('#menuBackdrop');
-
-    function openMobileDrawer() {
-        $backdrop.addClass('show');
-        $drawer.addClass('open');
-        $('body').css('overflow', 'hidden');
-    }
-
-    function closeMobileDrawer() {
-        $drawer.removeClass('open');
-        $backdrop.removeClass('show');
-        $('body').css('overflow', '');
-    }
-
-    $('#openDrawerBtn').on('click', function(e) {
-        e.stopPropagation();
-        openMobileDrawer();
-    });
-
-    $('#closeDrawerBtn, #menuBackdrop').on('click', function() {
-        closeMobileDrawer();
-    });
-
-    $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && $drawer.hasClass('open')) {
-            closeMobileDrawer();
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 1) {
+            $('.header').addClass("sticky");
+        } else {
+            if ($(this).scrollTop() < 1) {
+                $('.header').removeClass("sticky");
+            }
         }
     });
+
+    // Menu
+    const $drawer = $(".menu-drawer");
+    const $overlay = $(".overlay");
+    const toggleDrawer = (isOpen) => {
+        $drawer.toggleClass("active", isOpen);
+        $overlay.toggleClass("show", isOpen);
+    };
+    $(".iconmenu").on("click", () => toggleDrawer(true));
+    $(".closeDrawerBtn, .overlay").on("click", () => toggleDrawer(false));
+
+    // Scroll
+    $(function() {
+        const $nav = $('nav');
+        const $links = $('.nav-link');
+        const $sections = $('section[id]');
+
+        function scrollToSelector(selector, duration = 500) {
+            const $target = $(selector);
+            if (!$target.length) return;
+
+            const navHeight = $nav.outerHeight() || 0;
+            const targetTop = $target.offset().top - navHeight + 2;
+
+            $('html, body').stop().animate({ scrollTop: targetTop }, duration);
+        }
+
+        $links.on('click', function(e) {
+            const href = $(this).attr('href');
+            if (!href || !href.includes('#')) return;
+
+            const [filePart, hashPart] = href.split('#');
+            const hash = '#' + hashPart;
+            const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+            const targetFile = filePart || currentFile;
+
+            if (targetFile === currentFile && $(hash).length) {
+                e.preventDefault();
+                scrollToSelector(hash, 500);
+                history.pushState(null, '', hash);
+            }
+        });
+
+        if (window.location.hash && $(window.location.hash).length) {
+            setTimeout(function() {
+                scrollToSelector(window.location.hash, 500);
+            }, 120);
+        }
+
+        $(window).on('scroll', function() {
+            const navOffset = ($nav.outerHeight() || 0) + 60;
+            const pos = $(window).scrollTop() + navOffset;
+
+            $sections.each(function() {
+                const $sec = $(this);
+                const top = $sec.offset().top;
+                const height = $sec.outerHeight();
+
+                if (pos >= top && pos < top + height && this.id) {
+                    $links.removeClass('active');
+                    $links.filter(`[href="#${this.id}"], [href$="#${this.id}"]`).addClass('active');
+                }
+            });
+        }).trigger('scroll');
+    });
+
+
 
     // FAQ Single-Open Accordion
     $('.faq-header').on('click', function() {
@@ -47,63 +93,377 @@ $(window).on("load", function() {
         }
     });
 
-    // Smooth Scroll & Set Active Link on Click
-    $('a.nav-link-custom[href^="#"]').on('click', function(e) {
-        e.preventDefault();
-        const targetId = $(this).attr('href');
-        const target = $(targetId);
 
-        $('.nav-link-custom').removeClass('active');
-        $('.nav-link-custom[href="' + targetId + '"]').addClass('active');
+    // Footer
+    const $window = $(window);
+    const $scrollTopBtn = $(".scrollTopBtn");
 
-        if (target.length) {
-            closeMobileDrawer();
-            $('html, body').animate({
-                scrollTop: target.offset().top - 72
-            }, 500);
+    $window.on("scroll", function() {
+        if ($scrollTopBtn.length) {
+            $scrollTopBtn.toggleClass("show", $window.scrollTop() > 800);
         }
     });
 
-    // ScrollSpy Active Link across Menu Sections
-    function updateActiveNavOnScroll() {
-        const scrollPos = $(window).scrollTop() + 160;
-        const windowHeight = $(window).height();
-        const docHeight = $(document).height();
-        let currentId = 'areas';
+    $scrollTopBtn.on("click", function(e) {
+        e.preventDefault();
+        $("html, body").stop().animate({ scrollTop: 0 }, 800);
+    });
 
-        if (scrollPos + windowHeight >= docHeight + 80) {
-            currentId = 'faq';
-        } else {
-            $('.nav-target-section').each(function() {
-                const secTop = $(this).offset().top;
-                const secHeight = $(this).outerHeight();
-                if (scrollPos >= secTop && scrollPos < secTop + secHeight) {
-                    currentId = $(this).attr('id');
-                }
+    // Number
+    $(function() {
+        const $grid = $(".stats-grid");
+        const $counters = $(".stat-value");
+        let hasAnimated = false;
+
+        function runCounters() {
+            if (hasAnimated || !$counters.length) {
+                return;
+            }
+            hasAnimated = true;
+
+            $counters.each(function() {
+                const $el = $(this);
+                const target = parseInt($el.data("target"), 10) || 0;
+
+                $({
+                    count: 0
+                }).animate({
+                    count: target
+                }, {
+                    duration: 1400,
+                    easing: "swing",
+                    step: function(now) {
+                        $el.text(Math.floor(now));
+                    },
+                    complete: function() {
+                        $el.text(target);
+                    }
+                });
             });
         }
 
-        $('.nav-link-custom').removeClass('active');
-        $('.nav-link-custom[href="#' + currentId + '"]').addClass('active');
-    }
+        function checkScroll() {
+            if (!$grid.length || hasAnimated) {
+                return;
+            }
 
-    $(window).on('scroll', updateActiveNavOnScroll);
-    updateActiveNavOnScroll();
+            const windowBottom = $(window).scrollTop() + $(window).height();
+            const gridTop = $grid.offset().top;
 
-
-    $(window).scroll(function() {
-        if ($(this).scrollTop() > 800) {
-            $('.scrollTopBtn').addClass('show');
-        } else {
-            $('.scrollTopBtn').removeClass('show');
+            if (windowBottom >= gridTop + 60) {
+                runCounters();
+            }
         }
+
+        $(window).on("scroll resize", checkScroll);
+        checkScroll();
     });
 
-    $('.scrollTopBtn').click(function() {
-        $('html, body').animate({ scrollTop: 0 }, 800);
-        return false;
+    $(function() {
+        // Sidebar icon active toggle
+        $(".nav-item").on("click", function() {
+            $(".nav-item").removeClass("active");
+            $(this).addClass("active");
+        });
+
+        // Smooth score count-up on load
+        const $score = $(".score-number");
+        const targetScore = parseInt($score.data("score"), 10) || 72;
+
+        $({
+            val: 0
+        }).animate({
+            val: targetScore
+        }, {
+            duration: 1200,
+            easing: "swing",
+            step: function(now) {
+                $score.text(Math.floor(now));
+            },
+            complete: function() {
+                $score.text(targetScore);
+            }
+        });
     });
 
+    $(function() {
+        const $questionPages = $("#quizStage .question-page");
+        const totalQuestions = $questionPages.length;
+        const answers = {};
+        const contextData = {};
+        let currentQ = 1;
 
+        const resultisPageUrl = "result.html";
+
+        const i18n = {
+            counter: (curr, total) => `${curr} من ${total}`,
+            next: "السؤال التالي",
+            // finish: "إنهاء التقييم",
+            back: "رجوع"
+        };
+
+        if ($("#introTotal").length) {
+            $("#introTotal").text(totalQuestions);
+        }
+
+        function setActiveStep(stepNum) {
+            const $steps = $(".steps-list .step-item");
+            if (!$steps.length) return;
+
+            $steps.removeClass("active");
+            $steps.filter(`[data-step="${stepNum}"]`).addClass("active");
+        }
+
+        function renderQuestion(qNum) {
+            if (!totalQuestions) return;
+
+            currentQ = Math.min(Math.max(parseInt(qNum, 10) || 1, 1), totalQuestions);
+            const $page = $questionPages.filter(`[data-q="${currentQ}"]`);
+            if (!$page.length) return;
+
+            const category = $page.attr("data-category") || "";
+
+            $questionPages.hide();
+            $page.fadeIn(180);
+
+            $("#questionCounter").text(i18n.counter(currentQ, totalQuestions));
+            $("#questionCategory").text(category);
+            $("#progressFill").css("width", ((currentQ / totalQuestions) * 100) + "%");
+
+            const hasAnswer = Boolean(answers[currentQ]);
+            $("#nextBtn").prop("disabled", !hasAnswer);
+            $("#nextBtnText").text(currentQ === totalQuestions ? i18n.finish : i18n.next);
+            $("#prevBtnText").text(i18n.back);
+        }
+
+        $("#startBtn").on("click", function() {
+            $("#introBox").hide();
+            setActiveStep(1);
+            $("#quizStage").css("display", "flex").hide().fadeIn(200);
+            renderQuestion(1);
+        });
+
+        $("#quizStage").on("click", ".question-page .option-card", function() {
+            const $card = $(this);
+            const $page = $card.closest(".question-page");
+            const qNum = parseInt($page.attr("data-q"), 10);
+            if (!qNum) return;
+
+            $page.find(".option-card").removeClass("selected");
+            $card.addClass("selected");
+
+            answers[qNum] = {
+                val: $card.attr("data-val") || $card.data("val") || "",
+                category: $page.attr("data-category") || ""
+            };
+
+            if (qNum === currentQ) {
+                $("#nextBtn").prop("disabled", false);
+            }
+        });
+
+        $("#nextBtn").on("click", function() {
+            if ($(this).prop("disabled")) return;
+
+            if (currentQ < totalQuestions) {
+                renderQuestion(currentQ + 1);
+            } else {
+                $("#quizStage").hide();
+                setActiveStep(2);
+                $("#survey-container").css("display", "block").hide().fadeIn(200);
+                updateSurveyContinueBtn();
+            }
+        });
+
+        $("#prevBtn").on("click", function() {
+            if (currentQ > 1) {
+                renderQuestion(currentQ - 1);
+            } else {
+                $("#quizStage").hide();
+                $("#introBox").fadeIn(200);
+            }
+        });
+
+        function updateSurveyContinueBtn() {
+            const $blocks = $("#survey-container .question-block");
+            const allAnswered = $blocks.length > 0 && $blocks.toArray().every(function(block) {
+                return $(block).find(".option-card.selected").length > 0;
+            });
+
+            $("#continueBtn")
+                .toggleClass("ready", allAnswered)
+                .prop("disabled", !allAnswered);
+        }
+
+        $("#survey-container").on("click", ".question-block .option-card", function() {
+            const $card = $(this);
+            const $block = $card.closest(".question-block");
+
+            $block.find(".option-card").removeClass("selected");
+            $card.addClass("selected");
+            updateSurveyContinueBtn();
+        });
+
+        $("#backSurveyBtn").on("click", function() {
+            $("#survey-container").hide();
+            setActiveStep(1);
+            $("#quizStage").css("display", "flex").hide().fadeIn(200);
+            renderQuestion(totalQuestions);
+        });
+
+        $("#continueBtn").on("click", function() {
+            if ($(this).prop("disabled")) return;
+
+            const $goal = $('#survey-container .question-block[data-question="goal"] .option-card.selected');
+            const $timeline = $('#survey-container .question-block[data-question="timeline"] .option-card.selected');
+            const $role = $('#survey-container .question-block[data-question="role"] .option-card.selected');
+
+            contextData.goal = $goal.length ? ($goal.attr("data-value") || $goal.text().trim()) : "";
+            contextData.timeline = $timeline.length ? ($timeline.attr("data-value") || $timeline.text().trim()) : "";
+            contextData.role = $role.length ? ($role.attr("data-value") || $role.text().trim()) : "";
+            contextData.url = ($("#survey-container .url-field-wrap input").val() || "").trim();
+
+            if (contextData.url && !$("#websiteUrl").val().trim()) {
+                $("#websiteUrl").val(contextData.url);
+            }
+
+            try {
+                localStorage.setItem("surveyContext", JSON.stringify(contextData));
+            } catch (e) {}
+
+            $("#survey-container").hide();
+            setActiveStep(3);
+            $("#leadForm").closest(".lead-form-container, div").first().css("display", "block").hide().fadeIn(200);
+        });
+
+        const $leadForm = $("#leadForm");
+
+        $("#phoneNumber").on("input", function() {
+            this.value = this.value.replace(/[^0-9]/g, "");
+            if ($(this).val().trim()) {
+                $(this).removeClass("is-invalid has-error");
+                $("#phoneBox").removeClass("is-invalid has-error");
+                $(this).closest(".field-group").find(".field-error").hide();
+            }
+        });
+
+        $leadForm.on("input change", ".required-field", function() {
+            const $input = $(this);
+            if ($input.val().trim()) {
+                $input.removeClass("is-invalid has-error").closest(".field-group").find(".field-error").hide();
+            }
+        });
+
+        $("#sendEmailCheck").on("change", function() {
+            if ($(this).is(":checked")) {
+                $("#emailCheckError").hide();
+            }
+        });
+
+        $("#backBtn").on("click", function() {
+            $leadForm.closest(".lead-form-container, div").first().hide();
+            setActiveStep(2);
+            $("#survey-container").css("display", "block").hide().fadeIn(200);
+        });
+
+
+        $leadForm.on("submit", function(e) {
+            e.preventDefault();
+
+            const fullName = ($("#fullName").val() || "").trim();
+            const companyName = ($("#companyName").val() || "").trim();
+            const workEmail = ($("#workEmail").val() || "").trim();
+            const phoneNumber = ($("#phoneNumber").val() || "").trim();
+            const jobTitle = ($("#jobTitle").val() || "").trim();
+            let websiteUrl = ($("#websiteUrl").val() || "").trim();
+            const sendEmailCheck = $("#sendEmailCheck").is(":checked");
+            const contactTeamCheck = $("#contactTeamCheck").is(":checked");
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let isValid = true;
+
+            $leadForm.find(".field-error").hide();
+            $leadForm.find(".is-invalid, .has-error").removeClass("is-invalid has-error");
+
+            if (!fullName) {
+                $("#fullName").addClass("is-invalid has-error").closest(".field-group").find(".field-error").show();
+                isValid = false;
+            }
+
+            if (!companyName) {
+                $("#companyName").addClass("is-invalid has-error").closest(".field-group").find(".field-error").show();
+                isValid = false;
+            }
+
+            if (!workEmail || !emailRegex.test(workEmail)) {
+                $("#workEmail").addClass("is-invalid has-error").closest(".field-group").find(".field-error").show();
+                isValid = false;
+            }
+
+            if (!phoneNumber) {
+                $("#phoneNumber").addClass("is-invalid has-error").closest(".field-group").find(".field-error").show();
+                $("#phoneBox").addClass("is-invalid has-error");
+                isValid = false;
+            }
+
+            if (!websiteUrl) {
+                $("#websiteUrl").addClass("is-invalid has-error").closest(".field-group").find(".field-error").show();
+                isValid = false;
+            } else if (!/^https?:\/\//i.test(websiteUrl)) {
+                websiteUrl = "https://" + websiteUrl;
+                $("#websiteUrl").val(websiteUrl);
+            }
+
+            if (!sendEmailCheck) {
+                $("#emailCheckError").show();
+                isValid = false;
+            }
+
+            if (!isValid) {
+                const $firstError = $leadForm.find(".is-invalid, .has-error, .field-error:visible").first();
+                if ($firstError.length) {
+                    $("html, body").animate({
+                        scrollTop: Math.max($firstError.offset().top - 100, 0)
+                    }, 200);
+                }
+                return;
+            }
+
+            const dialCode = ($(".dial-code").text() || "+974").trim();
+            const payload = {
+                answers: answers,
+                context: contextData,
+                lead: {
+                    fullName: fullName,
+                    companyName: companyName,
+                    workEmail: workEmail,
+                    phone: `${dialCode} ${phoneNumber}`,
+                    jobTitle: jobTitle,
+                    websiteUrl: websiteUrl,
+                    sendEmail: sendEmailCheck,
+                    contactTeam: contactTeamCheck
+                },
+                submittedAt: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem("marketingDiagnosisData", JSON.stringify(payload));
+            } catch (err) {}
+
+
+
+            const params = new URLSearchParams({
+                name: fullName,
+                company: companyName,
+                email: workEmail,
+                goal: contextData.goal || ""
+            });
+
+            setActiveStep(4);
+            window.location.href = resultisPageUrl;
+        });
+
+        updateSurveyContinueBtn();
+    });
 
 }); // END window.load

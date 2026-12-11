@@ -32,6 +32,9 @@ textarea,
 
 body {}
 
+// html {
+//     scroll-behavior: smooth;
+// }
 ::-webkit-scrollbar {
     width: 5px;
     height: 2px;
@@ -205,7 +208,7 @@ select.form-control {
     color: #42D8FF;
     font-size: 13px;
     font-weight: 700;
-    padding-inline-start: $com-spacing-6;
+    padding-inline-start: $com-spacing-5;
     @media (max-width: 999px) {
         font-size: 12px;
     }

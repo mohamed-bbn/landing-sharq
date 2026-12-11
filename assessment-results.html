@@ -1,0 +1,945 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجموعة دار الشرق</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <!-- <link rel="stylesheet" href="css/home-ltr.css"> -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <header class="header">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
+            </a>
+            <div class="menu-drawer">
+                <!-- Mobile Drawer Header (Logo + Close) -->
+                <div class="menu-drawer-header">
+                    <a class="navbar-brand" href="index.html">
+                        <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
+                    </a>
+                    <span class="closeDrawerBtn" aria-label="إغلاق القائمة">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </span>
+                </div>
+
+                <!-- Single Nav Links List (Centered on Desktop) -->
+                <nav class="menu-body">
+                    <a href="#hero" class="nav-link active">ما الذي يقيسه</a>
+                    <a href="index.html#features" class="nav-link">نتيجتك التقنية</a>
+                    <a href="index.html#experience" class="nav-link">لماذا الشرق</a>
+                    <a href="index.html#faq" class="nav-link">الأسئلة الشائعة</a>
+                </nav>
+                <a href="assessment-results.html" class="bottom ers-des">ابدأ التقييم</a>
+            </div>
+            <!-- End menu-drawer -->
+            <div class="itemaction">
+                <a href="en/index.html" class="lang-switch">EN</a>
+                <span class="iconmenu" aria-label="فتح القائمة">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </span>
+                <a href="assessment-results.html" class="bottom">ابدأ التقييم</a>
+            </div>
+            <!-- End itemaction -->
+            <span class="overlay"></span>
+        </div>
+    </header>
+    <!-- ENd header -->
+
+    <section id="hero" class="hero-section hero-assessment">
+        <div class="container">
+            <div class="item">
+                <div class="textquestions">
+                    <span class="eyebrow-line-badge">تقييم مجاني للموقع</span>
+                    <span class="q-text"><small>•</small> 8 أسئلة</span>
+                    <span class="q-text"><small>•</small> دقيقتان</span>
+                </div>
+
+                <h1 class="title"> 8 أسئلة تمنحك رؤية
+                    <br> أوضح لصحة موقعك <br> التقنية.
+                </h1>
+                <p class="hero-desc">
+                    قيّم الموقع كما يعمل اليوم. تحدد إجاباتك النتيجة وأهم 3 أولويات تقنية تحتاج إلى المعالجة أولاً.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="8">0</div>
+                        <div class="stat-label">أسئلة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="2">0</div>
+                        <div class="stat-label">دقيقتان</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-target="100">0</div>
+                        <div class="stat-label">نقطة</div>
+                    </div>
+                </div>
+                <!-- ENd stats-grid -->
+            </div>
+            <!-- ENd item -->
+
+
+            <div class="monitor-frame">
+                <div class="monitor-screen">
+                    <!-- Main Content -->
+                    <div class="dashboard-content">
+                        <!-- Top Row -->
+                        <div class="top-row">
+                            <div class="card chart-card">
+                                <div class="skeleton-lines">
+                                    <span class="line" style="width: 58px; background: #6b7b8e;"></span>
+                                    <span class="line" style="width: 98px; background: #00d8ff;"></span>
+                                    <span class="line" style="width: 88px; background: #5A6E85;"></span>
+                                    <span class="line" style="width: 48px; background: #e8452c;"></span>
+                                </div>
+
+                                <div class="bars-row">
+                                    <span class="bar" style="height: 10px;"></span>
+                                    <span class="bar cyan" style="height: 24px;"></span>
+                                    <span class="bar cyan" style="height: 32px;"></span>
+                                    <span class="bar" style="height:16px;"></span>
+                                    <span class="bar" style="height: 20px;"></span>
+                                    <span class="bar" style="height: 12px;"></span>
+                                </div>
+                            </div>
+                            <!-- End chart-card -->
+                            <div class="card gauge-card">
+                                <div class="gauge-wrapper">
+                                    <svg class="gauge-svg" viewBox="0 0 160 160">
+                <!-- Cyan Top Segment -->
+                <path
+                  d="M 109.7 31.3 A 58 58 0 0 1 124.4 42.9"
+                  fill="none"
+                  stroke="#18e0ff"
+                  stroke-width="15"
+                  stroke-linecap="butt"
+                />
+                <!-- Blue Right Segment -->
+                <path
+                  d="M 124.4 42.9 A 58 58 0 0 1 116.5 125.0"
+                  fill="none"
+                  stroke="#0b5fff"
+                  stroke-width="15"
+                  stroke-linecap="butt"
+                />
+                <!-- Red Bottom-Right Segment -->
+                <path
+                  d="M 116.5 125.0 A 58 58 0 0 1 102.3 133.5"
+                  fill="none"
+                  stroke="#f44322"
+                  stroke-width="15"
+                  stroke-linecap="butt"
+                />
+                <!-- Blue Bottom Segment -->
+                <path
+                  d="M 102.3 133.5 A 58 58 0 0 1 42.9 124.4"
+                  fill="none"
+                  stroke="#0b5fff"
+                  stroke-width="15"
+                  stroke-linecap="butt"
+                />
+              </svg>
+
+                                    <div class="gauge-center">
+                                        <span class="score-number" data-score="72">72</span>
+                                        <span class="score-sub">SCORE</span>
+                                    </div>
+                                </div>
+
+                                <div class="performance-label">PERFORMANCE</div>
+                            </div>
+                            <!-- End chart-card -->
+                            <div class="card">
+                                <div class="skeleton-lines">
+                                    <span class="line" style="width: 72px;"></span>
+                                    <span class="line" style="width: 48px; background: #4c5a6c;"></span>
+                                </div>
+
+                                <div class="pentagon-canvas">
+                                    <!-- Small Cyan Pentagon -->
+                                    <svg class="pentagon-sm" viewBox="0 0 100 100">
+                <polygon
+                  points="50,6 94,38 77,90 23,90 6,38"
+                  fill="rgba(0, 216, 255, 0.04)"
+                  stroke="#00d8ff"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+
+                                    <!-- Large Subtle Pentagon -->
+                                    <svg class="pentagon-lg" viewBox="0 0 100 100">
+                <polygon
+                  points="50,6 94,38 77,90 23,90 6,38"
+                  fill="rgba(0, 160, 195, 0.02)"
+                  stroke="#0c4659"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+                                </div>
+                            </div>
+                            <!-- End chart-card -->
+                        </div>
+                        <!-- Bottom Row -->
+                        <div class="bottom-row">
+                            <!-- Shield Check Card -->
+                            <div class="card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6l7-3z"></path>
+                <path d="M9.2 12.2l1.9 1.9 3.8-4"></path>
+              </svg>
+                                </div>
+                                <div class="mini-lines">
+                                    <span class="mini-line-top"></span>
+                                    <span class="mini-line-bottom"></span>
+                                </div>
+                            </div>
+
+                            <!-- Search Card -->
+                            <div class="card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6.5"></circle>
+                <line x1="16" y1="16" x2="20.5" y2="20.5"></line>
+              </svg>
+                                </div>
+                                <div class="mini-lines">
+                                    <span class="mini-line-top"></span>
+                                    <span class="mini-line-bottom"></span>
+                                </div>
+                            </div>
+
+                            <!-- Mobile Card -->
+                            <div class="card">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24">
+                <rect x="7" y="3" width="10" height="18" rx="2"></rect>
+                <line x1="12" y1="17.5" x2="12.01" y2="17.5"></line>
+              </svg>
+                                </div>
+                                <div class="mini-lines">
+                                    <span class="mini-line-top"></span>
+                                    <span class="mini-line-bottom"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sidebar -->
+                    <aside class="sidebar">
+                        <span class="status-dot"></span>
+
+                        <button class="nav-item active" type="button" aria-label="Monitor">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                            <path d="M8 20h8"></path>
+                            <path d="M12 16v4"></path>
+                        </svg>
+                        </button>
+
+                        <button class="nav-item" type="button" aria-label="Analytics">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 19v-6"></path>
+                            <path d="M12 19V7"></path>
+                            <path d="M18 19v-9"></path>
+                        </svg>
+                        </button>
+
+                        <button class="nav-item" type="button" aria-label="Pulse">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 12h4l2.5-5 4 10 2.5-5H21"></path>
+                        </svg>
+                        </button>
+
+                        <button class="nav-item" type="button" aria-label="Security">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"></path>
+                        </svg>
+                        </button>
+
+                        <button class="nav-item" type="button" aria-label="Settings">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        </button>
+                    </aside>
+                </div>
+                <!-- End monitor-screen -->
+                <div class="monitor-footer">
+                    <span class="status-ready">جاهز للتقييم</span>
+                    <span class="status-caption">تشخيص تقني للموقع</span>
+                </div>
+                <!-- Bottom Caption Bar -->
+            </div>
+            <!-- ENd monitor-frame -->
+
+        </div>
+    </section>
+    <!-- 1. Hero Section -->
+
+    <section class="question-area">
+        <div class="container">
+            <div class="main-wrapper">
+
+                <aside class="sidebar">
+                    <ul class="steps-list">
+                        <li class="step-item active" data-step="1">١. التقييم</li>
+                        <li class="step-item" data-step="2">٢. السياق</li>
+                        <li class="step-item" data-step="3">٣. بياناتك</li>
+                        <li class="step-item" data-step="4">٤. التشخيص</li>
+                    </ul>
+                    <div class="sidebar-footer">تشخيص نضج التسويق</div>
+                </aside>
+                <!-- End sidebar -->
+
+                <div class="content-area">
+                    <div class="intro-box" id="introBox">
+                        <div class="intro-header">
+                            <div class="big-number" id="introTotal">8</div>
+                            <div class="intro-titles">
+                                <h2 class="title">أسئلة مطلوبة</h2>
+                                <p>لتحليل فجوات الأداء والسرعة</p>
+                            </div>
+                        </div>
+                        <p class="text">
+                            قيّم الموقع كما يعمل اليوم. تحدد إجاباتك النتيجة وأهم ٣ أولويات تقنية تحتاج إلى المعالجة والمتابعة أولاً.
+                        </p>
+                        <button type="button" class="bottom" id="startBtn">
+                            <span> ← </span>
+                             ابدأ التقييم
+                        </button>
+                    </div>
+                    <!-- End intro-box -->
+                    <div class="quiz-stage" id="quizStage">
+                        <div>
+                            <div class="quiz-top">
+                                <div class="quiz-meta">
+                                    <p class="">
+                                        <span>سؤال</span>
+                                        <span class="question-counter" id="questionCounter"> </span>
+                                    </p>
+
+                                    <span class="question-category" id="questionCategory"></span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                            </div>
+                            <!-- ENd quiz-top -->
+
+                            <!-- السؤال 1 -->
+                            <div class="question-page" data-q="1" data-category="تصنيف التوجيه">
+                                <h3 class="title">ما الحالة الحالية لموقع شركتك؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="active_site">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">موقع يعمل بالكامل</div>
+                                            <div class="option-sub">يعمل بشكل كامل ومتاح للعملاء المحتملين في المنطقة حالياً.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="needs_improvement">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title">موقع يحتاج تحسين</div>
+                                            <div class="option-sub">مستقر لكنه يعاني من بطء التحميل أو محتوى قديم.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="in_development">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title">قيد التطوير</div>
+                                            <div class="option-sub">يجري بناء موقع جديد أو تحديث تصميمه حالياً.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="no_site">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">لا يوجد موقع</div>
+                                            <div class="option-sub">لا يوجد تواجد فعلي نشط على الإنترنت حالياً.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                </div>
+                                <!-- ENd options-list -->
+                            </div>
+
+                            <!-- السؤال 2 -->
+                            <div class="question-page" data-q="2" data-category="تصنيف: تجربة الهاتف">
+                                <h3 class="title">ما مستوى أداء الموقع على الهواتف وأحجام الشاشات المختلفة؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="fast">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">سريع ومستقر</div>
+                                            <div class="option-sub">سريع ومستقر وسهل الاستخدام في الصفحات المهمة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="medium">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title">يعمل بشكل عام</div>
+                                            <div class="option-sub">يعمل عموماً مع بعض مشكلات التصميم أو السرعة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="slow">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title">عدة مشكلات</div>
+                                            <div class="option-sub">عدة صفحات بطيئة أو مزدحمة أو صعبة الاستخدام.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="unmeasured">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title"> تجربة ضعيفة</div>
+                                            <div class="option-sub">تجربة الهاتف ضعيفة بصورة مستمرة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="notSure">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title"> لست متأكداً</div>
+                                            <div class="option-sub"> لم يتم اختبار ذلك.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 3 -->
+                            <div class="question-page" data-q="3" data-category="تصنيف: الظهور في البحث">
+                                <h3 class="title">ما مدى ظهور صفحات خدماتكم المهمة في نتائج البحث؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="top_results">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title"> ظهور قوي</div>
+                                            <div class="option-sub">تظهر لعدة خدمات ذات أولوية.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="limited">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title"> ظهور جزئي</div>
+                                            <div class="option-sub"> تظهر لبعض عمليات البحث المرتبطة بالخدمات.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="weak">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title"> بالاسم فقط</div>
+                                            <div class="option-sub">تظهر غالباً عند البحث باسم الشركة فقط.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="unknown">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">ضعيف</div>
+                                            <div class="option-sub">نادراً ما تظهر أو لا تظهر إطلاقاً.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="measure">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title">لا نقيس ذلك</div>
+                                            <div class="option-sub">لا توجد بيانات متاحة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 4 -->
+                            <div class="question-page" data-q="4" data-category="تصنيف: سرعة التحميل">
+                                <h3 class="title">ما سرعة تحميل الصفحات المهمة؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="fully_responsive">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">سريع جداً</div>
+                                            <div class="option-sub">غالباً خلال ثانيتين إلى 3 ثوانٍ.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="partially_responsive">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title"> مقبول</div>
+                                            <div class="option-sub">مقبولة مع بطء بعض الصفحات أحياناً.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="not_responsive">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title"> بطء ملحوظ</div>
+                                            <div class="option-sub">عدة صفحات مهمة بطيئة التحميل.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="improving_mobile">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">بطيء </div>
+                                            <div class="option-sub">البطء شائع في الموقع.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="nottested">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title">لم نختبرها </div>
+                                            <div class="option-sub">لا توجد بيانات.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 5 -->
+                            <div class="question-page" data-q="5" data-category="تصنيف: الموثوقية التقنية">
+                                <h3 class="title">ما مدى موثوقية عمل النماذج والروابط والملفات؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="smart_forms">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">مستقر</div>
+                                            <div class="option-sub">يتم اختبارها وتعمل بصورة مستقرة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="email_form">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title">غالباً يعمل</div>
+                                            <div class="option-sub">تعمل غالباً مع مشكلات متفرقة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="phone_only">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title">أعطال متكررة</div>
+                                            <div class="option-sub">تتكرر الأعطال أو الروابط المعطلة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="unclear_contact">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">غير موثوق</div>
+                                            <div class="option-sub">الوظائف الأساسية غير موثوقة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="not-sure">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title"> لست متأكداً</div>
+                                            <div class="option-sub">لم يتم التحقق.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 6 -->
+                            <div class="question-page" data-q="6" data-category="تصنيف: الأمان والصيانة">
+                                <h3 class="title">ما مستوى حماية الموقع وصيانته؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="analytics_goals">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">شامل</div>
+                                            <div class="option-sub">تتم إدارة شهادة الأمان والتحديثات والنسخ الاحتياطية.</div>
+                                        </div>
+                                    </div>
+                                    <!--  End option-card -->
+                                    <div class="option-card" data-val="analytics_unmonitored">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title"> أساسي</div>
+                                            <div class="option-sub">الحماية الأساسية موجودة لكن الصيانة غير منتظمة.</div>
+                                        </div>
+                                    </div>
+                                    <!--  End option-card -->
+                                    <div class="option-card" data-val="no_analytics">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title"> الحد الأدنى</div>
+                                            <div class="option-sub">المؤكد فقط هو وجود شهادة الأمان الأساسية.</div>
+                                        </div>
+                                    </div>
+                                    <!--  End option-card -->
+                                    <div class="option-card" data-val="planned_analytics">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title"> غير واضح</div>
+                                            <div class="option-sub">الحماية والصيانة غير واضحتين أو قديمتان.</div>
+                                        </div>
+                                    </div>
+                                    <!--  End option-card -->
+                                    <div class="option-card" data-val="nosure">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title"> لست متأكداً </div>
+                                            <div class="option-sub">الحماية والصيانة غير واضحتين أو قديمتان.</div>
+                                        </div>
+                                    </div>
+                                    <!--  End option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 7 -->
+                            <div class="question-page" data-q="7" data-category="تصنيف: سهولة الاستخدام">
+                                <h3 class="title">ما مدى سهولة التنقل والقراءة وإكمال المهام الأساسية؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="full_security">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">ممتاز</div>
+                                            <div class="option-sub">التنقل واضح والمهام الأساسية سهلة الإكمال.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="ssl_only">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title">جيد غالباً </div>
+                                            <div class="option-sub">واضح غالباً مع بعض المسارات المربكة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="security_warnings">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title"> صعب</div>
+                                            <div class="option-sub">يحتاج المستخدمون غالباً إلى مساعدة للعثور على المعلومات.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="unknown_security">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">مشكلات متكررة</div>
+                                            <div class="option-sub">التنقل أو القراءة يسببان صعوبة متكررة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                    <div class="option-card" data-val="not-been">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title"> لست متأكداً</div>
+                                            <div class="option-sub">لم يتم اختبار ذلك.</div>
+                                        </div>
+                                    </div>
+                                    <!-- End option-card -->
+                                </div>
+                            </div>
+
+                            <!-- السؤال 8 -->
+                            <div class="question-page" data-q="8" data-category="تصنيف: هيكلة المحتوى">
+                                <h3 class="title">ما مدى جودة هيكلة صفحات الموقع وتحديثها وإدارتها؟</h3>
+                                <div class="options-list">
+                                    <div class="option-card" data-val="easy_cms">
+                                        <div class="option-letter">أ</div>
+                                        <div class="option-text">
+                                            <div class="title">منظم ومحدث</div>
+                                            <div class="option-sub">الهيكلة منطقية والمحتوى يتم تحديثه باستمرار.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="moderate_cms">
+                                        <div class="option-letter">ب</div>
+                                        <div class="option-text">
+                                            <div class="title">جيد غالباً</div>
+                                            <div class="option-sub">منظم غالباً مع بعض المحتوى القديم أو المكرر.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="dev_dependent">
+                                        <div class="option-letter">ج</div>
+                                        <div class="option-text">
+                                            <div class="title">صعب الإدارة</div>
+                                            <div class="option-sub">يصعب تحديث المعلومات المهمة أو العثور عليها.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="static_site">
+                                        <div class="option-letter">د</div>
+                                        <div class="option-text">
+                                            <div class="title">يحتاج إعادة تنظيم</div>
+                                            <div class="option-sub">الهيكلة والمحتوى يحتاجان إلى إعادة تنظيم كبيرة.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                    <div class="option-card" data-val="nodata">
+                                        <div class="option-letter">هـ</div>
+                                        <div class="option-text">
+                                            <div class="title">لست متأكداً</div>
+                                            <div class="option-sub">لا توجد بيانات.</div>
+                                        </div>
+                                    </div>
+                                    <!-- ENd option-card -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quiz-footer">
+                            <button type="button" class="btn-back" id="prevBtn">
+                                <span> →</span>
+                                <span id="prevBtnText">رجوع</span>
+                            </button>
+                            <button type="button" class="bottom" id="nextBtn" disabled>
+                                <span id="nextBtnText">السؤال التالي</span>
+                                <span> ←</span>
+                            </button>
+                        </div>
+                        <!-- End quiz-footer -->
+                    </div>
+                    <!-- End quiz-stage-->
+
+                    <div class="survey-container" id="survey-container">
+                        <span class="eyebrow-red">سياق مختصر</span>
+                        <h3 class="title">ساعدنا على جعل النتيجة أكثر فائدة</h3>
+                        <p class="text">هذه الإجابات لا تغير نتيجتك.</p>
+
+                        <!-- Q1 -->
+                        <div class="question-block" data-question="goal">
+                            <h4 class="title">ما الهدف الرئيسي للموقع؟</h4>
+                            <div class="options-grid">
+                                <button type="button" class="option-card" data-value="توليد مزيد من الاستفسارات">
+                                <span class="option-badge">أ</span>
+                                <span>توليد مزيد من الاستفسارات</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="تعزيز المصداقية">
+                                <span class="option-badge">ب</span>
+                                <span>تعزيز المصداقية</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="تحسين الظهور في البحث">
+                                <span class="option-badge">ج</span>
+                                <span>تحسين الظهور في البحث</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="إعادة تصميم التجربة بالكامل">
+                                <span class="option-badge">د</span>
+                                <span>إعادة تصميم التجربة بالكامل</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="نحتاج مساعدة في تحديد الهدف">
+                                <span class="option-badge">هـ</span>
+                                <span>نحتاج مساعدة في تحديد الهدف</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="question-block" data-question="timeline">
+                            <h4 class="title">متى ترغبون في تحسينه؟</h4>
+                            <div class="options-grid">
+                                <button type="button" class="option-card" data-value="خلال 30 يوماً">
+                                <span class="option-badge">أ</span>
+                                <span>خلال 30 يوماً</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="خلال شهر إلى 3 أشهر">
+                                <span class="option-badge">ب</span>
+                                <span>خلال شهر إلى 3 أشهر</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="خلال 3 إلى 6 أشهر">
+                                <span class="option-badge">ج</span>
+                                <span>خلال 3 إلى 6 أشهر</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="بعد أكثر من 6 أشهر">
+                                <span class="option-badge">د</span>
+                                <span>بعد أكثر من 6 أشهر</span>
+                                </button>
+                                <button type="button" class="option-card " data-value="نستكشف الخيارات حالياً">
+                                <span class="option-badge">هـ</span>
+                                <span>نستكشف الخيارات حالياً</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="question-block" data-question="role">
+                            <h4 class="title">ما دورك في اتخاذ القرار؟</h4>
+                            <div class="options-grid">
+                                <button type="button" class="option-card" data-value="أنا صاحب القرار">
+                                <span class="option-badge">أ</span>
+                                <span>أنا صاحب القرار</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="أؤثر في القرار">
+                                <span class="option-badge">ب</span>
+                                <span>أؤثر في القرار</span>
+                                </button>
+                                <button type="button" class="option-card" data-value="أجمع المعلومات">
+                                <span class="option-badge">ج</span>
+                                <span>أجمع المعلومات</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Optional Site URL -->
+                        <div class="url-field-wrap">
+                            <h4 class="title">رابط الموقع (اختياري)</h4>
+                            <input type="url" class="form-control mt-2" placeholder="https://" />
+                        </div>
+
+                        <div class="survey-footer">
+                            <button type="button" class="btn-back" id="backSurveyBtn"> <span> →</span> رجوع</button>
+                            <button type="button" class="btn-continue" id="continueBtn">متابعة</button>
+                        </div>
+
+
+                    </div>
+                    <!-- survey-container-->
+
+                    <div class="lead-form-container" id="leadFormContainer">
+                        <span class="eyebrow-red">نتيجتك جاهزة</span>
+                        <h3 class="title">لمن هذه النتيجة؟</h3>
+                        <p class="text">نستخدم هذه البيانات لتخصيص نتيجتك وإرسالها بالبريد. ولا نتصل بك إلا إذا طلبت ذلك.</p>
+                        <form id="leadForm" novalidate>
+                            <div class="fields-grid">
+                                <div class="field-group">
+                                    <label for="fullName">الاسم الكامل *</label>
+                                    <input type="text" id="fullName" class="field-input required-field" />
+                                    <span class="field-error">الاسم الكامل مطلوب</span>
+                                </div>
+                                <!-- ENd field-group -->
+                                <div class="field-group">
+                                    <label for="companyName">اسم الشركة *</label>
+                                    <input type="text" id="companyName" class="field-input required-field" />
+                                    <span class="field-error">اسم الشركة مطلوب</span>
+                                </div>
+                                <!-- ENd field-group -->
+                                <div class="field-group">
+                                    <label for="workEmail">البريد الإلكتروني للعمل *</label>
+                                    <input type="email" id="workEmail" class="field-input required-field" />
+                                    <span class="field-error">البريد الإلكترونى مطلوب</span>
+                                </div>
+                                <!-- ENd field-group -->
+                                <div class="field-group">
+                                    <label for="phoneNumber">رقم الهاتف *</label>
+                                    <div class="phone-box " id="phoneBox">
+                                        <span class="country-fixed" title="قطر (+974)">
+                                        <svg class="flag-svg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <rect width="28" height="20" fill="#8D1B3D" />
+                                            <polygon points="0,0 8.5,0 11,1.11 8.5,2.22 11,3.33 8.5,4.44 11,5.55 8.5,6.66 11,7.77 8.5,8.88 11,10 8.5,11.11 11,12.22 8.5,13.33 11,14.44 8.5,15.55 11,16.66 8.5,17.77 11,18.88 8.5,20 0,20" fill="#FFFFFF" />
+                                        </svg>
+                                        <span class="dial-code">+974</span>
+                                        </span>
+                                        <input type="tel" id="phoneNumber" class="field-input required-field" inputmode="numeric" />
+                                    </div>
+                                    <span class="field-error"> رقم الهاتف مطلوب</span>
+                                </div>
+                                <!-- ENd field-group -->
+                                <div class="field-group">
+                                    <label for="jobTitle">المسمى الوظيفي (اختياري)</label>
+                                    <input type="text" id="jobTitle" class="field-input" />
+                                </div>
+                                <!-- ENd field-group -->
+                                <div class="field-group">
+                                    <label for="websiteUrl">رابط الموقع *</label>
+                                    <input type="url" id="websiteUrl" class="field-input url-input required-field" placeholder="https://" />
+                                    <span class="field-error">رابط الموقع مطلوب</span>
+                                </div>
+                                <!-- ENd field-group -->
+                            </div>
+                            <!-- End fields-grid -->
+
+                            <div class="checkboxes-box">
+                                <label class="che-box"> 
+                                    <input type="checkbox" name="checkbox" id="sendEmailCheck">
+                                    <span class="label-text">أرسلوا نتيجة التقييم إلى بريدي الإلكتروني. </span>
+                                    <span class="field-error" id="emailCheckError">الإنبوت ده مطلوب</span>
+                                </label>
+                                <label class="che-box"> 
+                                    <input type="checkbox" name="checkbox" id="contactTeamCheck" />
+                                    <span class="label-text">أرغب في تواصل فريق الشرق للتكنولوجيا معي بخصوص النتيجة.</span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-back" id="backBtn"> <span> →</span> رجوع</button>
+                                <button type="submit" class="btn-submit">اعرض نتيجتي <span>←</span></button>
+                            </div>
+
+                            <div class="form-message msg-success" id="formMessage"></div>
+                        </form>
+                    </div>
+                    <!-- End lead-form-container -->
+
+                </div>
+                <!-- End content-area -->
+            </div>
+        </div>
+    </section>
+    <!-- End question-area -->
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="item">
+                <div class="brand">
+                    <img loading="lazy" src="images/logo.png" alt="مجموعة دار الشرق">
+                    <p class="text">منصات رقمية مصممة لتحقيق نمو قابل للقياس.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="privacy-policy.html">سياسة الخصوصية</a>
+                    <a href="terms-Conditions.html">الشروط والأحكام</a>
+                    <a href="contact.html">تواصل معنا</a>
+                </div>
+            </div>
+            <!-- End item -->
+
+            <p class="copyright">
+                © 2026 مجموعة دار الشرق. جميع الحقوق محفوظة.
+            </p>
+
+
+
+        </div>
+    </footer>
+
+    <span class="scrollTopBtn">
+        <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2.89638 6.3293L8.44673 11.8643C8.62858 12.0455 8.923 12.0452 9.10455 11.8634C9.28595 11.6815 9.28548 11.3869 9.10361 11.2055L3.88363 5.99998L9.1038 0.794442C9.28565 0.613036 9.28612 0.318639 9.10474 0.136765C9.01373 0.0455932 8.8945
+                    7.59915e-06 8.77528 7.58873e-06C8.65635 7.57833e-06 8.5376 0.045288 8.44675 0.135827L2.89638 5.67069C2.80879 5.75783 2.75964 5.87642 2.75964 5.99998C2.75964 6.12354 2.80893 6.242 2.89638 6.3293Z"></path>
+        </svg>
+    </span>
+    <!-- End scrollTopBtn -->
+
+
+    <script src="js/jquery.js "></script>
+    <script src="js/bootstrap.min.js "></script>
+    <script src="js/plugin.js "></script>
+</body>
+
+</html>
