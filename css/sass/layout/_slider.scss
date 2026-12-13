@@ -447,3 +447,243 @@
         }
     }
 }
+
+.cons-section {
+    background: linear-gradient(180deg, #030A16 0%, #0A203F 100%);
+    min-height: 490px;
+    @media (max-width: 767px) {
+        min-height: inherit;
+    }
+    &:before {
+        display: none;
+    }
+    .container {
+        grid-template-columns: 1fr 420px;
+        gap: 80px;
+        @media (max-width: 999px) {
+            grid-template-columns: repeat(1, 1fr);
+            gap: $com-spacing-6;
+        }
+    }
+    .item {
+        .hero-desc,
+        .title {
+            margin-top: $com-spacing-3;
+        }
+        .textquestions {
+            display: flex;
+            align-items: center;
+            gap: $com-spacing-6;
+            margin-top: $com-spacing-7;
+            @media (max-width: 999px) {
+                margin-top: $com-spacing-3;
+                gap: $com-spacing-3;
+            }
+            .q-text {
+                display: flex;
+                align-items: center;
+                gap: $com-spacing-2;
+                color: #A0AEC0;
+                font-size: 13px;
+                @media (max-width: 999px) {
+                    font-size: 12px;
+                }
+            }
+        }
+        .bottom {
+            box-shadow: none;
+            &.green {
+                background-color: #22c55e;
+                &:hover {
+                    background: #14a54a;
+                }
+            }
+        }
+    }
+    .summary-card {
+        background: #FFFFFF10;
+        border: 1px solid #FFFFFF26;
+        border-radius: 24px;
+        padding: $com-spacing-7;
+        // backdrop-filter: blur(20px);
+        @media (max-width: 999px) {
+            padding: $com-spacing-5;
+        }
+        .eyebrow-line-badge {
+            padding: $zero;
+            margin-bottom: 6px;
+            &::before {
+                display: none;
+            }
+        }
+        .title {
+            color: $white;
+            font-size: 24px;
+            @media (max-width: 999px) {
+                font-size: 22px;
+            }
+        }
+    }
+    .check-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: $com-spacing-3;
+        margin-top: $com-spacing-3;
+        @media (max-width: 999px) {
+            gap: $com-spacing-2;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            gap: $com-spacing-2;
+            color: $white;
+            @media (max-width: 999px) {
+                gap: $com-spacing-1;
+            }
+            .check-badge {
+                @include flex;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #00E5FF;
+                flex-shrink: 0;
+            }
+        }
+    }
+}
+
+.score-section {
+    background: linear-gradient(180deg, #061327 0%, #0A2A55 100%);
+    min-height: 620px;
+    @media (max-width: 767px) {
+        min-height: inherit;
+    }
+    &:before {
+        display: none;
+    }
+    .container {
+        grid-template-columns: 1fr;
+        gap: $zero;
+    }
+    .kicker-gold {
+        display: block;
+        font-weight: 600;
+        color: $red;
+        margin-bottom: $com-spacing-5;
+    }
+    .score-top-row {
+        display: grid;
+        grid-template-columns: 236px 1fr;
+        gap: 50px;
+        @media (max-width: 767px) {
+            grid-template-columns: 1fr;
+            gap: $com-spacing-5;
+        }
+        .score-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #FFFFFF26;
+            border-radius: 16px;
+            padding: $com-spacing-7 $com-spacing-6;
+            .score-number {
+                font-size: 80px;
+                font-weight: 700;
+                line-height: 1.05;
+                color: $white;
+            }
+            .score-denom {
+                font-size: 30px;
+                color: #8FA3C7;
+                font-weight: 600;
+            }
+        }
+        .status-pill {
+            display: inline-block;
+            align-items: center;
+            justify-content: center;
+            background: $red;
+            color: $white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 1px $com-spacing-3;
+            border-radius: 4px;
+            margin-bottom: $com-spacing-3;
+        }
+        .title {
+            color: $white;
+            font-size: 32px;
+            max-width: 760px;
+            @media (max-width: 767px) {
+                font-size: 26px;
+            }
+        }
+    }
+    .score-card {
+        position: relative;
+        width: $fullwidth;
+        border-radius: 16px;
+        background: #FFFFFF0A;
+        padding: $com-spacing-6;
+        border: 1px solid #FFFFFF26;
+        margin-top: $com-spacing-8;
+        @media (max-width: 767px) {
+            padding: $com-spacing-5;
+            margin-top: $com-spacing-5;
+        }
+        .score-top-row {
+            display: flex;
+            align-items: center;
+            gap: 46px;
+            @media (max-width: 767px) {
+                gap: $com-spacing-4;
+            }
+            .arrow-indicator {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                color: $red;
+                svg {
+                    width: 45px;
+                    height: 29px;
+                    display: block;
+                    @media (max-width: 767px) {
+                        width: 35px;
+                        height: 19px;
+                    }
+                }
+            }
+            .metric-block {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.25;
+            }
+            .metric-label {
+                color: #8FA3C7;
+                margin-bottom: $com-spacing-1;
+            }
+            .metric-value {
+                font-size: 32px;
+                font-weight: 700;
+                color: $white;
+                letter-spacing: -0.3px;
+                font-variant-numeric: lining-nums;
+                @media (max-width: 767px) {
+                    font-size: 26px;
+                }
+            }
+        }
+        .disclaimer-text {
+            font-size: 12px;
+            color: #8FA3C7;
+            margin-top: $com-spacing-6;
+            padding-top: $com-spacing-6;
+            border-top: 1px solid #FFFFFF26;
+            @media (max-width: 767px) {
+                margin-top: $com-spacing-5;
+                padding-top: $com-spacing-5;
+            }
+        }
+    }
+}

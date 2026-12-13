@@ -466,4 +466,122 @@ $(window).on("load", function() {
         updateSurveyContinueBtn();
     });
 
+    $(function() {
+        const arMonths = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+        const enShortMonths = [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        ];
+        const enWeekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const arWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth(); //  
+        const currentDay = today.getDate();
+
+        const months = [];
+        const years = [currentYear, currentYear + 1];
+
+        years.forEach(function(year) {
+            for (let m = 0; m < 12; m++) {
+                const daysInMonth = new Date(year, m + 1, 0).getDate();
+                const firstDayOffset = new Date(year, m, 1).getDay();
+                months.push({
+                    year: year,
+                    monthIndex: m,
+                    name: `${arMonths[m]} ${year}`,
+                    enShort: enShortMonths[m],
+                    days: daysInMonth,
+                    offset: firstDayOffset
+                });
+            }
+        });
+
+        let monthIdx = currentMonth;
+        let selectedDay = currentDay;
+        let selectedTime = '';
+
+        function getDateObj(mObj, dayNum) {
+            return new Date(mObj.year, mObj.monthIndex, dayNum);
+        }
+
+        function formatEnDate(mObj, dayNum) {
+            const dt = getDateObj(mObj, dayNum);
+            return `${enWeekdays[dt.getDay()]}, ${mObj.enShort} ${dayNum}, ${mObj.year}`;
+        }
+
+        function formatArDate(mObj, dayNum) {
+            const dt = getDateObj(mObj, dayNum);
+            return `${arWeekdays[dt.getDay()]} ${dayNum} ${mObj.name}`;
+        }
+
+        function renderCalendar() {
+            const current = months[monthIdx];
+            $('#monthTitle').text(current.name);
+            $('#prevMonthBtn').prop('disabled', monthIdx === 0);
+            $('#nextMonthBtn').prop('disabled', monthIdx === months.length - 1);
+
+            const $grid = $('#daysGrid').empty();
+
+            for (let i = 0; i < current.offset; i++) {
+                $grid.append('<button type="button" class="day-btn" disabled></button>');
+            }
+
+            for (let d = 1; d <= current.days; d++) {
+                const isSelected = d === selectedDay ? 'selected' : '';
+                $grid.append(`<button type="button" class="day-btn ${isSelected}" data-day="${d}">${d}</button>`);
+            }
+        }
+
+        function updateConfirmation() {
+            const current = months[monthIdx];
+            $('#selectedDateLabel').text(`التاريخ المحدد: ${formatArDate(current, selectedDay)}`);
+
+            if (selectedTime) {
+                $('#bookingConfirmBox')
+                    .html(`تم اختيار الموعد: <strong>${formatArDate(current, selectedDay)}</strong> الساعة <strong>${selectedTime}</strong>.`)
+                    .slideDown(180);
+            }
+        }
+
+        $(document).on('click', '.day-btn:not(:disabled)', function() {
+            selectedDay = Number($(this).data('day'));
+            $('.day-btn').removeClass('selected');
+            $(this).addClass('selected');
+            updateConfirmation();
+        });
+
+        $('.time-slot-btn').on('click', function() {
+            selectedTime = $(this).data('time');
+            $('.time-slot-btn').removeClass('active');
+            $(this).addClass('active');
+            updateConfirmation();
+        });
+
+        $('#nextMonthBtn').on('click', function() {
+            if (monthIdx < months.length - 1) {
+                monthIdx++;
+                selectedDay = 1;
+                renderCalendar();
+                updateConfirmation();
+            }
+        });
+
+        $('#prevMonthBtn').on('click', function() {
+            if (monthIdx > 0) {
+                monthIdx--;
+                selectedDay = 1;
+                renderCalendar();
+                updateConfirmation();
+            }
+        });
+
+        renderCalendar();
+        updateConfirmation();
+    });
+
 }); // END window.load

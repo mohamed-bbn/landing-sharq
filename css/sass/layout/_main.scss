@@ -1114,3 +1114,634 @@
          }
      }
  }
+ 
+ .strip-bar {
+     border-bottom: 1px solid #E2E8F0;
+     .container {
+         display: grid;
+         grid-template-columns: repeat(3, 1fr);
+         gap: 40px;
+         @media (max-width: 999px) {
+             grid-template-columns: repeat(1, 1fr);
+             gap: $com-spacing-3;
+         }
+         .strip-item {
+             display: flex;
+             gap: 12px;
+             .num-circle {
+                 @include flex;
+                 width: 40px;
+                 height: 40px;
+                 border-radius: 50%;
+                 background: #F3F6FB;
+                 color: #3182CE;
+                 font-weight: 700;
+                 flex-shrink: 0;
+             }
+             .title {
+                 font-size: 16px;
+             }
+             .text {
+                 color: #64748B;
+             }
+         }
+     }
+ }
+ 
+ .booking-section {
+     padding: 96px $zero;
+     background: #F3F6FB;
+     @media (max-width: 999px) {
+         padding: $com-spacing-7 $zero;
+     }
+     .container {
+         display: grid;
+         grid-template-columns: 1fr 720px;
+         gap: 80px;
+         @media (max-width: 1199px) {
+             grid-template-columns: 1fr 600px;
+             gap: 40px;
+         }
+         @media (max-width: 999px) {
+             grid-template-columns: 1fr;
+             gap: $com-spacing-4;
+         }
+     }
+     .booking-copy {
+         .step-code {
+             display: block;
+             font-weight: 700;
+             color: #3182CE;
+             margin-bottom: $com-spacing-3;
+             @media (max-width: 999px) {}
+         }
+         .title {
+             color: $dark;
+             margin-bottom: $com-spacing-3;
+             @media (max-width: 999px) {}
+         }
+         .text {
+             color: #64748B;
+             font-size: 16px;
+             @media (max-width: 999px) {
+                 font-size: 14px;
+             }
+         }
+     }
+     .calendar-body {
+         display: grid;
+         grid-template-columns: 1fr 260px;
+         @media (max-width: 767px) {
+             grid-template-columns: 1fr;
+         }
+     }
+     .d-respon {
+         @media (max-width: 767px) {
+             display: flex;
+             align-items: center;
+             gap: $com-spacing-2;
+         }
+     }
+     .calendar-card {
+         background: $white;
+         border: 1px solid #E2E8F0;
+         border-radius: 24px;
+         overflow: hidden;
+         .calendar-top {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             background: $dark;
+             padding: $com-spacing-6;
+             @media (max-width: 999px) {
+                 padding: $com-spacing-4;
+             }
+             .title {
+                 color: $white;
+                 font-size: 18px;
+             }
+             .tols {
+                 color: #A0AEC0;
+                 font-size: 12px;
+             }
+             .duration-pill {
+                 @include flex;
+                 background: #FFFFFF20;
+                 padding: 1px $com-spacing-3;
+                 border-radius: 60px;
+                 font-size: 12px;
+                 font-weight: 700;
+                 color: $white;
+             }
+         }
+         .days-pane {
+             padding: 16px 18px;
+             border-inline-end: 1px solid #E2E8F0;
+             @media (max-width: 767px) {
+                 border: $zero;
+                 border-top: 1px solid #E2E8F0;
+                 ;
+             }
+             .pane-heading {
+                 font-size: 16px;
+                 font-weight: 700;
+                 margin-bottom: $com-spacing-6;
+                 color: $dark;
+             }
+             .month-nav {
+                 display: flex;
+                 justify-content: space-between;
+                 align-items: center;
+                 margin-bottom: $com-spacing-6;
+                 strong {
+                     font-size: 16px;
+                     font-weight: 700;
+                     color: $dark;
+                 }
+                 .nav-arrow {
+                     width: 32px;
+                     height: 32px;
+                     border-radius: 60px;
+                     border: 1px solid #E2E8F0;
+                     background: $white;
+                     cursor: pointer;
+                     font-weight: 700;
+                     font-size: 20px;
+                     @include transition(all 0.5s ease-in-out 0s);
+                     &:hover {
+                         background: $red;
+                         border-color: $red;
+                         color: $white;
+                     }
+                     &:disabled {
+                         opacity: 0;
+                     }
+                 }
+             }
+             .weekdays,
+             .days-grid {
+                 display: grid;
+                 grid-template-columns: repeat(7, 1fr);
+                 gap: $com-spacing-1;
+                 text-align: center;
+                 @media (max-width: 999px) {
+                     gap: $zero;
+                 }
+                 span {
+                     font-size: 12px;
+                     font-weight: 600;
+                     color: #64748B;
+                 }
+                 .day-btn {
+                     margin: $zero $auto;
+                     width: 36px;
+                     height: 36px;
+                     border: none;
+                     border-radius: 60px;
+                     background: transparent;
+                     color: $dark;
+                     font-weight: 600;
+                     cursor: pointer;
+                     flex-shrink: 0;
+                     @media (max-width: 999px) {
+                         font-size: 12px;
+                         width: 30px;
+                         height: 30px;
+                     }
+                     &.selected {
+                         background: #3182CE;
+                         color: $white;
+                         font-weight: 700;
+                     }
+                     //  &:hover:not(:disabled) {
+                     //      background: #f1f5f9;
+                     //  }
+                     &:disabled {
+                         color: #cbd5e1;
+                         cursor: default;
+                     }
+                 }
+             }
+             .tz-note {
+                 margin-top: $com-spacing-6;
+                 strong {
+                     color: $dark;
+                     font-size: 12px;
+                     font-weight: 700;
+                     line-height: 1;
+                 }
+                 p {
+                     font-size: 12px;
+                     color: #64748B;
+                 }
+             }
+         }
+     }
+     .slots-pane {
+         padding: $com-spacing-6;
+         @media (max-width: 767px) {
+             order: -1;
+         }
+         .pane-title {
+             font-weight: 700;
+             margin-bottom: $com-spacing-1;
+             color: $dark;
+         }
+         .pane-sub {
+             font-size: 11px;
+             color: #64748B;
+         }
+         .time-slot-btn {
+             width: $fullwidth;
+             padding: $com-spacing-2 $com-spacing-3;
+             border-radius: 8px;
+             border: 1px solid #3182CE;
+             background: $white;
+             color: #3182CE;
+             font-weight: 700;
+             margin-top: $com-spacing-4;
+             cursor: pointer;
+             @include transition(all 0.5s ease-in-out 0s);
+             @media (max-width: 767px) {
+                 padding: $com-spacing-2;
+                 font-size: 12px;
+                 line-height: 20px;
+                 margin-top: $com-spacing-2;
+             }
+             &:hover,
+             &.active {
+                 background: #F3F6FB;
+             }
+         }
+     }
+     .alert-success {
+         display: none;
+         margin: $zero;
+         margin-top: $com-spacing-6;
+     }
+ }
+ 
+ .wa-banner {
+     padding: $com-spacing-8 $zero;
+     .cta-actions {
+         min-width: 221px;
+     }
+     .cta-card {
+         margin: $zero;
+         padding: 40px;
+         background: $dark;
+         @media (max-width: 999px) {
+             padding: $com-spacing-5;
+         }
+         .cta-content {
+             .cta-tag {
+                 color: #00E5FF;
+             }
+             .title {
+                 font-size: 22px;
+             }
+             .text {
+                 font-size: 14px;
+             }
+         }
+         .bottom {
+             height: 51px;
+             box-shadow: none;
+             &.green {
+                 background-color: #22c55e;
+                 &:hover {
+                     background: #14a54a;
+                 }
+             }
+         }
+     }
+     .summary-card {
+         margin-top: 144px;
+         border-radius: $zero;
+         border: $zero;
+         padding: $zero;
+         @media (max-width: 999px) {
+             margin-top: $com-spacing-8;
+         }
+         .summary-label {
+             color: #3182CE;
+         }
+         .info-grid {
+             .info-box {
+                 background: #F3F6FB;
+                 border: $zero;
+                 border-radius: 16px;
+                 padding: $com-spacing-7;
+                 @media (max-width: 999px) {
+                     padding: $com-spacing-5;
+                 }
+                 .info-question {
+                     line-height: 20px;
+                     font-size: 14px;
+                 }
+                 .num-circle {
+                     @include flex;
+                     width: 36px;
+                     height: 36px;
+                     border-radius: 50%;
+                     background: $dark;
+                     color: $white;
+                     font-weight: 700;
+                 }
+             }
+         }
+     }
+ }
+ 
+ .book-appointment {
+     .faq-list {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: $com-spacing-4;
+         align-items: flex-start;
+         max-width: $fullwidth;
+         @media (max-width: 999px) {
+             grid-template-columns: repeat(1, 1fr);
+         }
+         .faq-card {
+             margin: $zero;
+             &.active {
+                 svg {
+                     path:first-child {
+                         display: none
+                     }
+                 }
+             }
+             .faq-header {
+                 .icon {
+                     @include flex;
+                     border-radius: 60px;
+                     background: #F3F6FB;
+                     width: 24px;
+                     height: 24px;
+                 }
+             }
+         }
+     }
+ }
+ 
+ .light-section {
+     padding: 80px $zero;
+     background: #F3F6FB;
+     @media (max-width: 999px) {
+         padding: $com-spacing-6 $zero;
+     }
+     .step-code {
+         display: block;
+         font-weight: 600;
+         color: $red;
+         margin-bottom: $com-spacing-3;
+         @media (max-width: 999px) {}
+     }
+     .title {
+         color: $dark;
+         font-size: 28px;
+         margin-bottom: $com-spacing-3;
+         @media (max-width: 999px) {
+             font-size: 22px;
+         }
+     }
+     .pillars-grid {
+         display: grid;
+         grid-template-columns: repeat(3, 1fr);
+         gap: $com-spacing-6;
+         margin-top: $com-spacing-7;
+         @media (max-width: 999px) {
+             grid-template-columns: repeat(1, 1fr);
+             margin-top: $com-spacing-5;
+             gap: $com-spacing-4;
+         }
+         .pillar-card {
+             background: $white;
+             border: 1px solid #D2DCE8;
+             border-radius: 12px;
+             padding: $com-spacing-6;
+             @media (max-width: 999px) {
+                 padding: $com-spacing-4;
+             }
+             .pillar-head {
+                 display: flex;
+                 justify-content: space-between;
+                 align-items: center;
+                 margin-bottom: 8px;
+             }
+             .mini-bar {
+                 height: 8px;
+                 background: #EEEEEE;
+                 border-radius: 4px;
+                 overflow: hidden;
+                 margin-bottom: 10px;
+                 span {
+                     display: block;
+                     height: $fullwidth;
+                     width: 24%;
+                     background: $red;
+                 }
+             }
+             .title {
+                 font-size: 16px;
+                 color: $dark;
+                 margin: $zero;
+             }
+             .pillar-score {
+                 font-weight: 600;
+                 color: #4B5E7D;
+             }
+             p {
+                 font-size: 12px;
+                 color: #4B5E7D;
+                 line-height: 20px;
+             }
+         }
+     }
+ }
+ 
+ .muted-section {
+     padding: 50px $zero;
+     @media (max-width: 767px) {
+         padding: $com-spacing-6 $zero;
+     }
+     .step-code {
+         display: block;
+         font-weight: 600;
+         color: $red;
+         margin-bottom: $com-spacing-3;
+         @media (max-width: 999px) {}
+     }
+     .title {
+         color: $dark;
+         font-size: 28px;
+         margin-bottom: $com-spacing-3;
+         @media (max-width: 999px) {
+             font-size: 22px;
+         }
+     }
+     .improvements-list {
+         display: flex;
+         flex-direction: column;
+         gap: $com-spacing-4;
+         margin-top: $com-spacing-7;
+         @media (max-width: 999px) {
+             margin-top: $com-spacing-6;
+         }
+         .imp-card {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             background: $white;
+             border: 1px solid #D2DCE8;
+             border-radius: 12px;
+             padding: $com-spacing-6;
+             gap: $com-spacing-4;
+             @media (max-width: 767px) {
+                 align-items: flex-start;
+             }
+             .imp-right {
+                 display: flex;
+                 align-items: flex-start;
+                 gap: $com-spacing-3;
+                 .imp-num {
+                     display: inline-flex;
+                     align-items: center;
+                     justify-content: center;
+                     width: 40px;
+                     height: 40px;
+                     border-radius: 6px;
+                     background: $dark;
+                     color: $white;
+                     font-weight: 700;
+                     flex-shrink: 0;
+                 }
+             }
+             .title {
+                 font-size: 16px;
+                 margin-bottom: $com-spacing-1;
+             }
+             p {
+                 font-size: 13px;
+                 line-height: 20px;
+             }
+             .imp-score-tag {
+                 font-size: 16px;
+                 font-weight: 700;
+                 color: $dark;
+             }
+         }
+     }
+     .footnote {
+         font-size: 12px;
+         margin-top: $com-spacing-7;
+         line-height: 20px;
+         @media (max-width: 767px) {
+             margin-top: $com-spacing-5;
+         }
+     }
+ }
+ 
+ .convert-result {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     background: linear-gradient(180deg, #051329 0%, #0A203F 100%);
+     @media (max-width: 999px) {
+         display: block;
+         padding: $com-spacing-6;
+     }
+     .container {
+         display: grid;
+         grid-template-columns: 1fr 320px;
+         gap: 80px;
+         @media (max-width: 1199px) {
+             grid-template-columns: 1fr 600px;
+             gap: 40px;
+         }
+         @media (max-width: 999px) {
+             grid-template-columns: 1fr;
+             gap: $com-spacing-4;
+         }
+     }
+     .cta-content {
+         max-width: 580px;
+         @media (max-width: 999px) {
+             margin-bottom: $com-spacing-6;
+         }
+         .cta-tag {
+             display: block;
+             font-weight: 700;
+             color: $red;
+             margin-bottom: $com-spacing-4;
+             @media (max-width: 999px) {
+                 margin-bottom: $com-spacing-2;
+             }
+         }
+         .title {
+             color: $white;
+             margin-bottom: $com-spacing-4;
+             @media (max-width: 999px) {
+                 margin-bottom: $com-spacing-2;
+             }
+         }
+         .text {
+             font-size: 15px;
+             color: #94A9C0;
+             line-height: 1.7;
+         }
+     }
+     .cta-actions {
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         min-width: 279px;
+         gap: $com-spacing-4;
+         @media (max-width: 999px) {
+             min-width: $fullwidth;
+         }
+         .bottom {
+             width: $fullwidth;
+             height: 60px;
+             font-size: 16px;
+             @media (max-width: 999px) {
+                 height: auto;
+                 font-size: 14px;
+             }
+             span {
+                 font-size: 14px;
+             }
+         }
+         .status-link {
+             font-size: 13px;
+             font-weight: 600;
+             color: #94A9C0;
+             text-decoration: underline;
+             text-underline-offset: 4px;
+             cursor: pointer;
+             @include transition(all 0.5s ease-in-out 0s);
+             &:hover {
+                 color: $white;
+             }
+         }
+         .btn-outline {
+             @include flex;
+             width: $fullwidth;
+             height: 36px;
+             background-color: transparent;
+             color: $white;
+             border: 1px solid #FFFFFF40;
+             border-radius: 4px;
+             padding: $zero $com-spacing-4;
+             font-size: 13px;
+             font-weight: 600;
+             cursor: pointer;
+             @include transition(all 0.5s ease-in-out 0s);
+             &:hover {
+                 border-color: #64748b;
+                 background-color: rgba(255, 255, 255, 0.05);
+             }
+         }
+     }
+ }

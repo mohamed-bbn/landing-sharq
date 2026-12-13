@@ -532,6 +532,211 @@
     .hero-assessment .monitor-footer .status-caption {
       color: #8A99AD; }
 
+.cons-section {
+  background: linear-gradient(180deg, #030A16 0%, #0A203F 100%);
+  min-height: 490px; }
+  @media (max-width: 767px) {
+    .cons-section {
+      min-height: inherit; } }
+  .cons-section:before {
+    display: none; }
+  .cons-section .container {
+    grid-template-columns: 1fr 420px;
+    gap: 80px; }
+    @media (max-width: 999px) {
+      .cons-section .container {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 24px; } }
+  .cons-section .item .hero-desc,
+  .cons-section .item .title {
+    margin-top: 12px; }
+  .cons-section .item .textquestions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px; }
+    @media (max-width: 999px) {
+      .cons-section .item .textquestions {
+        margin-top: 12px;
+        gap: 12px; } }
+    .cons-section .item .textquestions .q-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #A0AEC0;
+      font-size: 13px; }
+      @media (max-width: 999px) {
+        .cons-section .item .textquestions .q-text {
+          font-size: 12px; } }
+  .cons-section .item .bottom {
+    box-shadow: none; }
+    .cons-section .item .bottom.green {
+      background-color: #22c55e; }
+      .cons-section .item .bottom.green:hover {
+        background: #14a54a; }
+  .cons-section .summary-card {
+    background: #FFFFFF10;
+    border: 1px solid #FFFFFF26;
+    border-radius: 24px;
+    padding: 32px; }
+    @media (max-width: 999px) {
+      .cons-section .summary-card {
+        padding: 20px; } }
+    .cons-section .summary-card .eyebrow-line-badge {
+      padding: 0px;
+      margin-bottom: 6px; }
+      .cons-section .summary-card .eyebrow-line-badge::before {
+        display: none; }
+    .cons-section .summary-card .title {
+      color: #fff;
+      font-size: 24px; }
+      @media (max-width: 999px) {
+        .cons-section .summary-card .title {
+          font-size: 22px; } }
+  .cons-section .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px; }
+    @media (max-width: 999px) {
+      .cons-section .check-list {
+        gap: 8px; } }
+    .cons-section .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff; }
+      @media (max-width: 999px) {
+        .cons-section .check-list li {
+          gap: 4px; } }
+      .cons-section .check-list li .check-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #00E5FF;
+        flex-shrink: 0; }
+
+.score-section {
+  background: linear-gradient(180deg, #061327 0%, #0A2A55 100%);
+  min-height: 620px; }
+  @media (max-width: 767px) {
+    .score-section {
+      min-height: inherit; } }
+  .score-section:before {
+    display: none; }
+  .score-section .container {
+    grid-template-columns: 1fr;
+    gap: 0px; }
+  .score-section .kicker-gold {
+    display: block;
+    font-weight: 600;
+    color: #ED1C2B;
+    margin-bottom: 20px; }
+  .score-section .score-top-row {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    gap: 50px; }
+    @media (max-width: 767px) {
+      .score-section .score-top-row {
+        grid-template-columns: 1fr;
+        gap: 20px; } }
+    .score-section .score-top-row .score-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #FFFFFF26;
+      border-radius: 16px;
+      padding: 32px 24px; }
+      .score-section .score-top-row .score-box .score-number {
+        font-size: 80px;
+        font-weight: 700;
+        line-height: 1.05;
+        color: #fff; }
+      .score-section .score-top-row .score-box .score-denom {
+        font-size: 30px;
+        color: #8FA3C7;
+        font-weight: 600; }
+    .score-section .score-top-row .status-pill {
+      display: inline-block;
+      align-items: center;
+      justify-content: center;
+      background: #ED1C2B;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px; }
+    .score-section .score-top-row .title {
+      color: #fff;
+      font-size: 32px;
+      max-width: 760px; }
+      @media (max-width: 767px) {
+        .score-section .score-top-row .title {
+          font-size: 26px; } }
+  .score-section .score-card {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    background: #FFFFFF0A;
+    padding: 24px;
+    border: 1px solid #FFFFFF26;
+    margin-top: 48px; }
+    @media (max-width: 767px) {
+      .score-section .score-card {
+        padding: 20px;
+        margin-top: 20px; } }
+    .score-section .score-card .score-top-row {
+      display: flex;
+      align-items: center;
+      gap: 46px; }
+      @media (max-width: 767px) {
+        .score-section .score-card .score-top-row {
+          gap: 16px; } }
+      .score-section .score-card .score-top-row .arrow-indicator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ED1C2B; }
+        .score-section .score-card .score-top-row .arrow-indicator svg {
+          width: 45px;
+          height: 29px;
+          display: block; }
+          @media (max-width: 767px) {
+            .score-section .score-card .score-top-row .arrow-indicator svg {
+              width: 35px;
+              height: 19px; } }
+      .score-section .score-card .score-top-row .metric-block {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25; }
+      .score-section .score-card .score-top-row .metric-label {
+        color: #8FA3C7;
+        margin-bottom: 4px; }
+      .score-section .score-card .score-top-row .metric-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.3px;
+        font-variant-numeric: lining-nums; }
+        @media (max-width: 767px) {
+          .score-section .score-card .score-top-row .metric-value {
+            font-size: 26px; } }
+    .score-section .score-card .disclaimer-text {
+      font-size: 12px;
+      color: #8FA3C7;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #FFFFFF26; }
+      @media (max-width: 767px) {
+        .score-section .score-card .disclaimer-text {
+          margin-top: 20px;
+          padding-top: 20px; } }
+
 body,
 h1,
 h2,
