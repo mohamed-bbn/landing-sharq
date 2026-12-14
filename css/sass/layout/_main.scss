@@ -1096,7 +1096,7 @@
              .btn-outline {
                  @include flex;
                  width: $fullwidth;
-                 height: 36px;
+                 height: 40px;
                  background-color: transparent;
                  color: $white;
                  border: 1px solid #FFFFFF40;
@@ -1643,6 +1643,132 @@
      }
  }
  
+ .path-section {
+     padding: 80px $zero;
+     background: #F3F7FC;
+     @media (max-width: 999px) {
+         padding: 50px $zero;
+     }
+     .roadmap-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         flex-wrap: wrap;
+         gap: $com-spacing-3;
+         margin-bottom: $com-spacing-6;
+         .step-code {
+             display: block;
+             font-weight: 600;
+             color: $red;
+             margin-bottom: $com-spacing-3;
+             @media (max-width: 999px) {}
+         }
+         .title {
+             color: $dark;
+             margin-bottom: $com-spacing-3;
+         }
+         p {
+             color: #5C6E88;
+             @media (min-width: 1600px) {
+                 font-size: 16px;
+             }
+         }
+         .roadmap-badge {
+             background: $dark;
+             min-width: 180px;
+             height: 108px;
+             color: $white;
+             border-radius: 16px;
+             padding: 18px $com-spacing-6;
+             text-align: center;
+             flex-shrink: 0;
+             small {
+                 display: block;
+                 font-size: 12px;
+                 font-weight: 500;
+                 color: #FFFFFF;
+             }
+             .score-top-row {
+                 display: flex;
+                 align-items: center;
+                 gap: $com-spacing-4;
+                 @media (max-width: 767px) {}
+                 .arrow-indicator {
+                     display: inline-flex;
+                     align-items: center;
+                     justify-content: center;
+                     color: $red;
+                     svg {
+                         display: block;
+                         width: 31px;
+                         height: 20px;
+                     }
+                 }
+                 .metric-value {
+                     font-size: 32px;
+                     font-weight: 700;
+                     color: $white;
+                     letter-spacing: -0.3px;
+                     margin-top: $com-spacing-3;
+                     font-variant-numeric: lining-nums;
+                     @media (max-width: 767px) {
+                         font-size: 26px;
+                     }
+                 }
+             }
+         }
+     }
+     .roadmap-grid {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: $com-spacing-6;
+         margin-top: $com-spacing-8;
+         @media (max-width: 999px) {
+             grid-template-columns: repeat(1, 1fr);
+             gap: $com-spacing-3;
+             margin-top: $com-spacing-6;
+         }
+         .road-card {
+             display: flex;
+             align-items: center;
+             background: $white;
+             border: 1px solid #D1DCE6;
+             border-radius: 16px;
+             padding: $com-spacing-6;
+             gap: $com-spacing-5;
+             .road-step {
+                 @include flex;
+                 width: 36px;
+                 height: 36px;
+                 border-radius: 6px;
+                 background: $red;
+                 color: $white;
+                 font-weight: 700;
+                 flex-shrink: 0;
+             }
+             .title {
+                 font-size: 18px;
+                 margin-bottom: $com-spacing-2;
+                 color: #0B1A30;
+             }
+             p {
+                 font-size: 13px;
+                 color: #5C6E88;
+                 line-height: 20px;
+             }
+         }
+     }
+     .footext {
+         font-size: 12;
+         text-align: center;
+         margin-top: $com-spacing-8;
+         color: #5C6E88;
+         @media (max-width: 999px) {
+             margin-top: $com-spacing-6;
+         }
+     }
+ }
+ 
  .convert-result {
      display: flex;
      justify-content: space-between;
@@ -1697,7 +1823,7 @@
          flex-direction: column;
          align-items: center;
          min-width: 279px;
-         gap: $com-spacing-4;
+         gap: $com-spacing-3;
          @media (max-width: 999px) {
              min-width: $fullwidth;
          }
@@ -1713,10 +1839,16 @@
                  font-size: 14px;
              }
          }
+         p {
+             font-size: 12px;
+             line-height: 20px;
+             margin-top: $com-spacing-4;
+             color: #94A9C0;
+         }
          .status-link {
              font-size: 13px;
              font-weight: 600;
-             color: #94A9C0;
+             color: $white;
              text-decoration: underline;
              text-underline-offset: 4px;
              cursor: pointer;
@@ -1728,7 +1860,7 @@
          .btn-outline {
              @include flex;
              width: $fullwidth;
-             height: 36px;
+             height: 40px;
              background-color: transparent;
              color: $white;
              border: 1px solid #FFFFFF40;

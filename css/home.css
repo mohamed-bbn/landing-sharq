@@ -1777,7 +1777,7 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        height: 36px;
+        height: 40px;
         background-color: transparent;
         color: #fff;
         border: 1px solid #FFFFFF40;
@@ -2239,6 +2239,115 @@
       .muted-section .footnote {
         margin-top: 20px; } }
 
+.path-section {
+  padding: 80px 0px;
+  background: #F3F7FC; }
+  @media (max-width: 999px) {
+    .path-section {
+      padding: 50px 0px; } }
+  .path-section .roadmap-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px; }
+    .path-section .roadmap-top .step-code {
+      display: block;
+      font-weight: 600;
+      color: #ED1C2B;
+      margin-bottom: 12px; }
+    .path-section .roadmap-top .title {
+      color: #061327;
+      margin-bottom: 12px; }
+    .path-section .roadmap-top p {
+      color: #5C6E88; }
+      @media (min-width: 1600px) {
+        .path-section .roadmap-top p {
+          font-size: 16px; } }
+    .path-section .roadmap-top .roadmap-badge {
+      background: #061327;
+      min-width: 180px;
+      height: 108px;
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 24px;
+      text-align: center;
+      flex-shrink: 0; }
+      .path-section .roadmap-top .roadmap-badge small {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: #FFFFFF; }
+      .path-section .roadmap-top .roadmap-badge .score-top-row {
+        display: flex;
+        align-items: center;
+        gap: 16px; }
+        .path-section .roadmap-top .roadmap-badge .score-top-row .arrow-indicator {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          color: #ED1C2B; }
+          .path-section .roadmap-top .roadmap-badge .score-top-row .arrow-indicator svg {
+            display: block;
+            width: 31px;
+            height: 20px; }
+        .path-section .roadmap-top .roadmap-badge .score-top-row .metric-value {
+          font-size: 32px;
+          font-weight: 700;
+          color: #fff;
+          letter-spacing: -0.3px;
+          margin-top: 12px;
+          font-variant-numeric: lining-nums; }
+          @media (max-width: 767px) {
+            .path-section .roadmap-top .roadmap-badge .score-top-row .metric-value {
+              font-size: 26px; } }
+  .path-section .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px; }
+    @media (max-width: 999px) {
+      .path-section .roadmap-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 12px;
+        margin-top: 24px; } }
+    .path-section .roadmap-grid .road-card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #D1DCE6;
+      border-radius: 16px;
+      padding: 24px;
+      gap: 20px; }
+      .path-section .roadmap-grid .road-card .road-step {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        background: #ED1C2B;
+        color: #fff;
+        font-weight: 700;
+        flex-shrink: 0; }
+      .path-section .roadmap-grid .road-card .title {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #0B1A30; }
+      .path-section .roadmap-grid .road-card p {
+        font-size: 13px;
+        color: #5C6E88;
+        line-height: 20px; }
+  .path-section .footext {
+    font-size: 12;
+    text-align: center;
+    margin-top: 48px;
+    color: #5C6E88; }
+    @media (max-width: 999px) {
+      .path-section .footext {
+        margin-top: 24px; } }
+
 .convert-result {
   display: flex;
   justify-content: space-between;
@@ -2288,7 +2397,7 @@
     flex-direction: column;
     align-items: center;
     min-width: 279px;
-    gap: 16px; }
+    gap: 12px; }
     @media (max-width: 999px) {
       .convert-result .cta-actions {
         min-width: 100%; } }
@@ -2302,10 +2411,15 @@
           font-size: 14px; } }
       .convert-result .cta-actions .bottom span {
         font-size: 14px; }
+    .convert-result .cta-actions p {
+      font-size: 12px;
+      line-height: 20px;
+      margin-top: 16px;
+      color: #94A9C0; }
     .convert-result .cta-actions .status-link {
       font-size: 13px;
       font-weight: 600;
-      color: #94A9C0;
+      color: #fff;
       text-decoration: underline;
       text-underline-offset: 4px;
       cursor: pointer;
@@ -2320,7 +2434,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 36px;
+      height: 40px;
       background-color: transparent;
       color: #fff;
       border: 1px solid #FFFFFF40;
