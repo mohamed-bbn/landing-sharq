@@ -22,60 +22,91 @@ $(window).on("load", function() {
 
     // Scroll
     $(function() {
-        const $nav = $('nav');
-        const $links = $('.nav-link');
-        const $sections = $('section[id]');
+        const $window = $(window);
+        const $links = $('.menu-body .nav-link');
+        const sections = Array.from(document.querySelectorAll('section[id]'));
 
-        function scrollToSelector(selector, duration = 500) {
-            const $target = $(selector);
-            if (!$target.length) return;
+        const $drawer = $('.menu-drawer');
+        const $overlay = $('.overlay');
 
-            const navHeight = $nav.outerHeight() || 0;
-            const targetTop = $target.offset().top - navHeight + 2;
+        const toggleDrawer = (isOpen) => {
+            $drawer.toggleClass('active', isOpen);
+            $overlay.toggleClass('show', isOpen);
+            $('body').toggleClass('drawer-open', isOpen);
+        };
 
-            $('html, body').stop().animate({ scrollTop: targetTop }, duration);
+        $('.iconmenu').on('click', () => toggleDrawer(true));
+        $('.closeDrawerBtn, .overlay').on('click', () => toggleDrawer(false));
+
+        function setActive(id) {
+            if (!id) return;
+            $links.removeClass('active');
+            $links.filter(`[href="#${id}"], [href$="#${id}"]`).addClass('active');
         }
 
-        $links.on('click', function(e) {
-            const href = $(this).attr('href');
-            if (!href || !href.includes('#')) return;
+        $links.on('click', function() {
+            const href = $(this).attr('href') || '';
+            const hashIndex = href.indexOf('#');
+            if (hashIndex !== -1) {
+                setActive(href.slice(hashIndex + 1));
+            }
 
-            const [filePart, hashPart] = href.split('#');
-            const hash = '#' + hashPart;
-            const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-            const targetFile = filePart || currentFile;
-
-            if (targetFile === currentFile && $(hash).length) {
-                e.preventDefault();
-                scrollToSelector(hash, 500);
-                history.pushState(null, '', hash);
+            if ($drawer.hasClass('active') || window.innerWidth <= 991) {
+                toggleDrawer(false);
             }
         });
 
-        if (window.location.hash && $(window.location.hash).length) {
-            setTimeout(function() {
-                scrollToSelector(window.location.hash, 500);
-            }, 120);
+        if ($links.length && sections.length) {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    const visible = entries
+                        .filter((entry) => entry.isIntersecting)
+                        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+                    if (visible.length) {
+                        setActive(visible[0].target.id);
+                    }
+                }, {
+                    rootMargin: '-20% 0px -65% 0px',
+                    threshold: 0
+                }
+            );
+
+            sections.forEach((sec) => observer.observe(sec));
+
+            const initialHash = window.location.hash.replace(/^#/, '');
+            if (initialHash) {
+                setActive(initialHash);
+            }
         }
 
-        $(window).on('scroll', function() {
-            const navOffset = ($nav.outerHeight() || 0) + 60;
-            const pos = $(window).scrollTop() + navOffset;
+        const $scrollTopBtn = $('.scrollTopBtn');
+        let scrollTicking = false;
 
-            $sections.each(function() {
-                const $sec = $(this);
-                const top = $sec.offset().top;
-                const height = $sec.outerHeight();
+        function updateScrollBtn() {
+            if ($scrollTopBtn.length) {
+                $scrollTopBtn.toggleClass('show', window.scrollY > 800);
+            }
+            scrollTicking = false;
+        }
 
-                if (pos >= top && pos < top + height && this.id) {
-                    $links.removeClass('active');
-                    $links.filter(`[href="#${this.id}"], [href$="#${this.id}"]`).addClass('active');
-                }
+        $window.on('scroll', function() {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(updateScrollBtn);
+            }
+        });
+
+        updateScrollBtn();
+
+        $scrollTopBtn.on('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
             });
-        }).trigger('scroll');
+        });
     });
-
-
 
     // FAQ Single-Open Accordion
     $('.faq-header').on('click', function() {
@@ -95,18 +126,34 @@ $(window).on("load", function() {
 
 
     // Footer
-    const $window = $(window);
-    const $scrollTopBtn = $(".scrollTopBtn");
+    $(function() {
+        const $window = $(window);
+        const $scrollTopBtn = $(".scrollTopBtn");
+        let scrollTicking = false;
 
-    $window.on("scroll", function() {
-        if ($scrollTopBtn.length) {
-            $scrollTopBtn.toggleClass("show", $window.scrollTop() > 800);
+        function updateScrollBtn() {
+            if ($scrollTopBtn.length) {
+                $scrollTopBtn.toggleClass("show", window.scrollY > 800);
+            }
+            scrollTicking = false;
         }
-    });
 
-    $scrollTopBtn.on("click", function(e) {
-        e.preventDefault();
-        $("html, body").stop().animate({ scrollTop: 0 }, 800);
+        $window.on("scroll", function() {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                requestAnimationFrame(updateScrollBtn);
+            }
+        });
+
+        updateScrollBtn();
+
+        $scrollTopBtn.on("click", function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
     });
 
     // Number
@@ -195,12 +242,39 @@ $(window).on("load", function() {
 
         const resultisPageUrl = "result.html";
 
-        const i18n = {
-            counter: (curr, total) => `${curr} من ${total}`,
-            next: "السؤال التالي",
-            // finish: "إنهاء التقييم",
-            back: "رجوع"
+        function detectLang() {
+            const htmlLang = (document.documentElement.lang || "").trim().toLowerCase();
+            const htmlDir = (document.documentElement.dir || "").trim().toLowerCase();
+
+            if (htmlLang.startsWith("ar") || htmlDir === "rtl") {
+                return "ar";
+            }
+            if (htmlLang.startsWith("en") || htmlDir === "ltr") {
+                return "en";
+            }
+
+            const savedLang = (localStorage.getItem("lang") || localStorage.getItem("siteLang") || "").trim().toLowerCase();
+            return savedLang.startsWith("en") ? "en" : "ar";
+        }
+
+        const lang = detectLang();
+
+        const i18nMap = {
+            ar: {
+                counter: (curr, total) => `${curr} من ${total}`,
+                next: "السؤال التالي",
+                finish: "إنهاء التقييم",
+                back: "رجوع"
+            },
+            en: {
+                counter: (curr, total) => `${curr} of ${total}`,
+                next: "Next question",
+                finish: "Finish assessment",
+                back: "Back"
+            }
         };
+
+        const i18n = i18nMap[lang] || i18nMap.ar;
 
         if ($("#introTotal").length) {
             $("#introTotal").text(totalQuestions);
@@ -221,7 +295,7 @@ $(window).on("load", function() {
             const $page = $questionPages.filter(`[data-q="${currentQ}"]`);
             if (!$page.length) return;
 
-            const category = $page.attr("data-category") || "";
+            const category = $page.attr(`data-category-${lang}`) || $page.attr("data-category") || "";
 
             $questionPages.hide();
             $page.fadeIn(180);
@@ -254,7 +328,7 @@ $(window).on("load", function() {
 
             answers[qNum] = {
                 val: $card.attr("data-val") || $card.data("val") || "",
-                category: $page.attr("data-category") || ""
+                category: $page.attr(`data-category-${lang}`) || $page.attr("data-category") || ""
             };
 
             if (qNum === currentQ) {
@@ -322,6 +396,7 @@ $(window).on("load", function() {
             contextData.timeline = $timeline.length ? ($timeline.attr("data-value") || $timeline.text().trim()) : "";
             contextData.role = $role.length ? ($role.attr("data-value") || $role.text().trim()) : "";
             contextData.url = ($("#survey-container .url-field-wrap input").val() || "").trim();
+            contextData.lang = lang;
 
             if (contextData.url && !$("#websiteUrl").val().trim()) {
                 $("#websiteUrl").val(contextData.url);
@@ -365,7 +440,6 @@ $(window).on("load", function() {
             setActiveStep(2);
             $("#survey-container").css("display", "block").hide().fadeIn(200);
         });
-
 
         $leadForm.on("submit", function(e) {
             e.preventDefault();
@@ -431,6 +505,7 @@ $(window).on("load", function() {
 
             const dialCode = ($(".dial-code").text() || "+974").trim();
             const payload = {
+                lang: lang,
                 answers: answers,
                 context: contextData,
                 lead: {
@@ -450,15 +525,6 @@ $(window).on("load", function() {
                 localStorage.setItem("marketingDiagnosisData", JSON.stringify(payload));
             } catch (err) {}
 
-
-
-            const params = new URLSearchParams({
-                name: fullName,
-                company: companyName,
-                email: workEmail,
-                goal: contextData.goal || ""
-            });
-
             setActiveStep(4);
             window.location.href = resultisPageUrl;
         });
@@ -466,10 +532,15 @@ $(window).on("load", function() {
         updateSurveyContinueBtn();
     });
 
+
     $(function() {
         const arMonths = [
             'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+        const enMonths = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
         ];
         const enShortMonths = [
             'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -478,9 +549,40 @@ $(window).on("load", function() {
         const enWeekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         const arWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
+        function detectLang() {
+            const htmlDir = (document.documentElement.dir || '').trim().toLowerCase();
+            const bodyDir = (document.body.dir || '').trim().toLowerCase();
+            const nearestDir = ($('#daysGrid').closest('[dir]').attr('dir') || '').trim().toLowerCase();
+            const dir = htmlDir || nearestDir || bodyDir;
+
+            if (dir === 'rtl') return 'ar';
+            if (dir === 'ltr') return 'en';
+
+            const htmlLang = (document.documentElement.lang || '').trim().toLowerCase();
+            if (htmlLang.startsWith('ar')) return 'ar';
+            if (htmlLang.startsWith('en')) return 'en';
+
+            return 'ar';
+        }
+
+        const lang = detectLang();
+
+        const i18n = {
+            ar: {
+                selectedDate: (dateStr) => `التاريخ المحدد: ${dateStr}`,
+                confirmBooking: (dateStr, time) =>
+                    `تم اختيار الموعد: <strong>${dateStr}</strong> الساعة <strong>${time}</strong>.`
+            },
+            en: {
+                selectedDate: (dateStr) => `Selected date: ${dateStr}`,
+                confirmBooking: (dateStr, time) =>
+                    `Appointment selected: <strong>${dateStr}</strong> at <strong>${time}</strong>.`
+            }
+        }[lang];
+
         const today = new Date();
         const currentYear = today.getFullYear();
-        const currentMonth = today.getMonth(); //  
+        const currentMonth = today.getMonth();
         const currentDay = today.getDate();
 
         const months = [];
@@ -493,7 +595,8 @@ $(window).on("load", function() {
                 months.push({
                     year: year,
                     monthIndex: m,
-                    name: `${arMonths[m]} ${year}`,
+                    arName: `${arMonths[m]} ${year}`,
+                    enName: `${enMonths[m]} ${year}`,
                     enShort: enShortMonths[m],
                     days: daysInMonth,
                     offset: firstDayOffset
@@ -509,6 +612,10 @@ $(window).on("load", function() {
             return new Date(mObj.year, mObj.monthIndex, dayNum);
         }
 
+        function getMonthTitle(mObj) {
+            return lang === 'en' ? mObj.enName : mObj.arName;
+        }
+
         function formatEnDate(mObj, dayNum) {
             const dt = getDateObj(mObj, dayNum);
             return `${enWeekdays[dt.getDay()]}, ${mObj.enShort} ${dayNum}, ${mObj.year}`;
@@ -516,12 +623,16 @@ $(window).on("load", function() {
 
         function formatArDate(mObj, dayNum) {
             const dt = getDateObj(mObj, dayNum);
-            return `${arWeekdays[dt.getDay()]} ${dayNum} ${mObj.name}`;
+            return `${arWeekdays[dt.getDay()]} ${dayNum} ${mObj.arName}`;
+        }
+
+        function formatDate(mObj, dayNum) {
+            return lang === 'en' ? formatEnDate(mObj, dayNum) : formatArDate(mObj, dayNum);
         }
 
         function renderCalendar() {
             const current = months[monthIdx];
-            $('#monthTitle').text(current.name);
+            $('#monthTitle').text(getMonthTitle(current));
             $('#prevMonthBtn').prop('disabled', monthIdx === 0);
             $('#nextMonthBtn').prop('disabled', monthIdx === months.length - 1);
 
@@ -539,11 +650,13 @@ $(window).on("load", function() {
 
         function updateConfirmation() {
             const current = months[monthIdx];
-            $('#selectedDateLabel').text(`التاريخ المحدد: ${formatArDate(current, selectedDay)}`);
+            const formattedDate = formatDate(current, selectedDay);
+
+            $('#selectedDateLabel').text(i18n.selectedDate(formattedDate));
 
             if (selectedTime) {
                 $('#bookingConfirmBox')
-                    .html(`تم اختيار الموعد: <strong>${formatArDate(current, selectedDay)}</strong> الساعة <strong>${selectedTime}</strong>.`)
+                    .html(i18n.confirmBooking(formattedDate, selectedTime))
                     .slideDown(180);
             }
         }

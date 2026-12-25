@@ -5,6 +5,9 @@
     background: linear-gradient(90deg, #061327 0%, #0A2A55 100%);
     padding: $com-spacing-6 $zero;
     min-height: 569px;
+    @media (max-width: 999px) {
+        padding-bottom: $com-spacing-9;
+    }
     &:before {
         content: '';
         @include overlay;
@@ -26,6 +29,9 @@
             margin-top: $com-spacing-7;
             @media (min-width: 1600px) {
                 font-size: 42px;
+            }
+            @media (max-width:1200px) {
+                font-size: 24px;
             }
             @media (max-width: 999px) {
                 margin-top: $com-spacing-5;
@@ -83,6 +89,9 @@
             background: #103D6F;
             border: 1px solid #FFFFFF26;
             padding: $com-spacing-7;
+            @media (max-width: 1320px) {
+                width: 400px;
+            }
             @media (max-width: 520px) {
                 width: $fullwidth;
                 height: 283px;
@@ -108,31 +117,63 @@
             color: $white;
             box-shadow: 0px 3.45px 20.7px 0px #FF0F0F73;
             z-index: 3;
+            @media (max-width: 1320px) {
+                width: 140px;
+                zoom: 90%;
+            }
+            @media (max-width: 1200px) {
+                zoom: 80%;
+            }
             @media (max-width: 1199px) {
-                display: none;
+                // display: none;
+            }
+            @media (max-width: 550px) {
+                zoom: 90%;
             }
             &.badge-top-right {
                 top: 28px;
                 right: -90px;
+                @media (max-width: 550px) {
+                    top: -13px;
+                    right: $zero;
+                }
             }
             &.badge-mid-left {
                 top: 45%;
                 left: -88px;
                 transform: translateY(-50%);
+                @media (max-width: 1200px) {
+                    left: -34px;
+                }
+                @media (max-width: 550px) {
+                    top: 28px;
+                    left: $zero;
+                }
             }
             &.badge-bottom-right {
                 bottom: -38px;
                 right: -62px;
+                @media (max-width: 550px) {
+                    right: 33%;
+                }
             }
             .badge-label {
                 @include flex;
+                text-align: center;
                 font-size: 17.25px;
+                line-height: 20px;
                 margin-bottom: $com-spacing-2;
+                @media (max-width: 550px) {
+                    font-size: 14px;
+                }
             }
             .badge-num {
                 @include flex;
                 font-size: 37.25px;
                 font-weight: 600;
+                @media (max-width: 550px) {
+                    font-size: 30px;
+                }
             }
         }
         .hero-note {
@@ -162,13 +203,15 @@
     .textquestions {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: $com-spacing-4;
         .q-text {
             display: flex;
             align-items: center;
             gap: $com-spacing-2;
-            color: #5A6E85;
+            color: #8A99AD;
             font-weight: 500;
+            white-space: nowrap;
         }
     }
     .stats-grid {
@@ -473,6 +516,7 @@
         .textquestions {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: $com-spacing-6;
             margin-top: $com-spacing-7;
             @media (max-width: 999px) {
@@ -485,6 +529,7 @@
                 gap: $com-spacing-2;
                 color: #A0AEC0;
                 font-size: 13px;
+                white-space: nowrap;
                 @media (max-width: 999px) {
                     font-size: 12px;
                 }

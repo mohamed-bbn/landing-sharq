@@ -15,7 +15,15 @@
      }
      .eyebrow-line-badge {
          @media (max-width: 999px) {
-             display: none;
+             text-align: center;
+             justify-content: center;
+             position: absolute;
+             top: $zero;
+             width: 120px;
+             margin: $zero auto;
+             right: $zero;
+             left: $zero;
+             color: #061327;
          }
      }
      .item-number {
@@ -41,6 +49,9 @@
              margin-bottom: 6px;
              @media (min-width: 1600px) {
                  font-size: 78px;
+             }
+             @media (max-width: 999px) {
+                 margin-top: $com-spacing-8;
              }
          }
          .stat-label-dark {
@@ -214,7 +225,7 @@
                      font-size: 15px;
                  }
                  &::before {
-                     content: counter(step-num, decimal-leading-zero) ".";
+                     content: counter(step-num, decimal-leading-zero);
                      color: #38BDF8;
                      font-weight: 700;
                      flex-shrink: 0;
@@ -590,7 +601,7 @@
              border: 1px solid #E3E3E3;
              border-radius: 16px;
              flex: 1;
-             padding: 40px;
+             padding: $com-spacing-7;
              flex-direction: column;
              justify-content: space-between;
              @media (max-width: 999px) {
@@ -637,7 +648,7 @@
          }
          .question-page {
              display: none;
-             margin-top: 28px;
+             margin-top: $com-spacing-6;
              @media (max-width: 999px) {
                  margin-top: $com-spacing-4;
              }
@@ -657,7 +668,7 @@
                      align-items: center;
                      border: 1px solid #E2E8F0;
                      border-radius: 8px;
-                     padding: 22px;
+                     padding: $com-spacing-4;
                      gap: $com-spacing-4;
                      cursor: pointer;
                      background: $white;
@@ -699,7 +710,7 @@
                          .option-sub {
                              font-size: 13px;
                              color: #4F5D75;
-                             line-height: 20px;
+                             line-height: 19px;
                          }
                      }
                  }
@@ -709,7 +720,7 @@
              display: flex;
              justify-content: space-between;
              align-items: center;
-             margin-top: 40px;
+             margin-top: $com-spacing-7;
              @media (max-width: 999px) {
                  margin-top: $com-spacing-6;
              }
@@ -1349,6 +1360,7 @@
          }
          .pane-sub {
              font-size: 11px;
+             line-height: 20px;
              color: #64748B;
          }
          .time-slot-btn {

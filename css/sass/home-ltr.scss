@@ -27,8 +27,13 @@ textarea,
 .highcharts-axis-labels,
 .highcharts-yaxis-title {
     direction: $direction;
-    text-transform: capitalize;
+    // text-transform: capitalize;
+    // text-transform: lowercase;
     font: normal 400 14px / 28px "Inter", sans-serif;
+}
+
+body :is(p, li, a, button, label, span, div, h1, h2, h3, h4, h5, h6):not(:has(*))::first-letter {
+    text-transform: uppercase !important;
 }
 
 body {}
@@ -87,4 +92,52 @@ body {}
 .question-area .lead-form-container .field-group #phoneNumber {
     padding-inline-end: 0;
     padding-inline-start: 90px;
+}
+
+.hero-section {
+    .item {
+        .floating-score-badge {
+            padding: $com-spacing-2 $com-spacing-3;
+            &.badge-top-right {
+                right: auto;
+                left: -90px;
+                @media (max-width: 550px) {
+                    right: auto;
+                    left: $zero;
+                }
+            }
+            &.badge-mid-left {
+                left: auto;
+                right: -88px;
+                @media (max-width: 1200px) {
+                    left: auto;
+                    right: -34px;
+                }
+                @media (max-width: 550px) {
+                    left: auto;
+                    right: $zero;
+                }
+            }
+            &.badge-bottom-right {
+                right: auto;
+                left: -62px;
+                @media (max-width: 550px) {
+                    right: auto;
+                    left: 33%;
+                }
+            }
+            .badge-label {
+                font-size: 15.25px;
+                @media (max-width: 550px) {
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+.hero-assessment {
+    .monitor-frame {
+        direction: rtl;
+    }
 }

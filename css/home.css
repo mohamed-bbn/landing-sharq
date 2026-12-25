@@ -142,6 +142,9 @@
   background: linear-gradient(90deg, #061327 0%, #0A2A55 100%);
   padding: 24px 0px;
   min-height: 569px; }
+  @media (max-width: 999px) {
+    .hero-section {
+      padding-bottom: 64px; } }
   .hero-section:before {
     content: '';
     content: '';
@@ -168,6 +171,9 @@
     @media (min-width: 1600px) {
       .hero-section .item .title {
         font-size: 42px; } }
+    @media (max-width: 1200px) {
+      .hero-section .item .title {
+        font-size: 24px; } }
     @media (max-width: 999px) {
       .hero-section .item .title {
         margin-top: 20px; } }
@@ -220,6 +226,9 @@
     background: #103D6F;
     border: 1px solid #FFFFFF26;
     padding: 32px; }
+    @media (max-width: 1320px) {
+      .hero-section .item .inner {
+        width: 400px; } }
     @media (max-width: 520px) {
       .hero-section .item .inner {
         width: 100%;
@@ -239,31 +248,60 @@
     color: #fff;
     box-shadow: 0px 3.45px 20.7px 0px #FF0F0F73;
     z-index: 3; }
-    @media (max-width: 1199px) {
+    @media (max-width: 1320px) {
       .hero-section .item .floating-score-badge {
-        display: none; } }
+        width: 140px;
+        zoom: 90%; } }
+    @media (max-width: 1200px) {
+      .hero-section .item .floating-score-badge {
+        zoom: 80%; } }
+    @media (max-width: 550px) {
+      .hero-section .item .floating-score-badge {
+        zoom: 90%; } }
     .hero-section .item .floating-score-badge.badge-top-right {
       top: 28px;
       right: -90px; }
+      @media (max-width: 550px) {
+        .hero-section .item .floating-score-badge.badge-top-right {
+          top: -13px;
+          right: 0px; } }
     .hero-section .item .floating-score-badge.badge-mid-left {
       top: 45%;
       left: -88px;
       transform: translateY(-50%); }
+      @media (max-width: 1200px) {
+        .hero-section .item .floating-score-badge.badge-mid-left {
+          left: -34px; } }
+      @media (max-width: 550px) {
+        .hero-section .item .floating-score-badge.badge-mid-left {
+          top: 28px;
+          left: 0px; } }
     .hero-section .item .floating-score-badge.badge-bottom-right {
       bottom: -38px;
       right: -62px; }
+      @media (max-width: 550px) {
+        .hero-section .item .floating-score-badge.badge-bottom-right {
+          right: 33%; } }
     .hero-section .item .floating-score-badge .badge-label {
       display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       font-size: 17.25px;
+      line-height: 20px;
       margin-bottom: 8px; }
+      @media (max-width: 550px) {
+        .hero-section .item .floating-score-badge .badge-label {
+          font-size: 14px; } }
     .hero-section .item .floating-score-badge .badge-num {
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 37.25px;
       font-weight: 600; }
+      @media (max-width: 550px) {
+        .hero-section .item .floating-score-badge .badge-num {
+          font-size: 30px; } }
   .hero-section .item .hero-note {
     display: flex;
     align-items: center;
@@ -292,13 +330,15 @@
   .hero-assessment .textquestions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 16px; }
     .hero-assessment .textquestions .q-text {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #5A6E85;
-      font-weight: 500; }
+      color: #8A99AD;
+      font-weight: 500;
+      white-space: nowrap; }
   .hero-assessment .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -553,6 +593,7 @@
   .cons-section .item .textquestions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 24px;
     margin-top: 32px; }
     @media (max-width: 999px) {
@@ -564,7 +605,8 @@
       align-items: center;
       gap: 8px;
       color: #A0AEC0;
-      font-size: 13px; }
+      font-size: 13px;
+      white-space: nowrap; }
       @media (max-width: 999px) {
         .cons-section .item .textquestions .q-text {
           font-size: 12px; } }
@@ -753,7 +795,15 @@
         gap: 32px; } }
   @media (max-width: 999px) {
     .fields-section .eyebrow-line-badge {
-      display: none; } }
+      text-align: center;
+      justify-content: center;
+      position: absolute;
+      top: 0px;
+      width: 120px;
+      margin: 0px auto;
+      right: 0px;
+      left: 0px;
+      color: #061327; } }
   .fields-section .item-number {
     display: flex;
     align-items: center;
@@ -780,6 +830,9 @@
       @media (min-width: 1600px) {
         .fields-section .item-number .stat-number-red {
           font-size: 78px; } }
+      @media (max-width: 999px) {
+        .fields-section .item-number .stat-number-red {
+          margin-top: 48px; } }
     .fields-section .item-number .stat-label-dark {
       font-size: 16px;
       font-weight: 700;
@@ -922,7 +975,7 @@
           padding: 20px;
           font-size: 15px; } }
       .feature-section .item .list-card li::before {
-        content: counter(step-num,decimal-leading-zero) ".";
+        content: counter(step-num,decimal-leading-zero);
         color: #38BDF8;
         font-weight: 700;
         flex-shrink: 0;
@@ -1263,7 +1316,7 @@
       border: 1px solid #E3E3E3;
       border-radius: 16px;
       flex: 1;
-      padding: 40px;
+      padding: 32px;
       flex-direction: column;
       justify-content: space-between; }
       @media (max-width: 999px) {
@@ -1304,7 +1357,7 @@
           transition: all 0.5s ease-in-out 0s; }
     .question-area .main-wrapper .question-page {
       display: none;
-      margin-top: 28px; }
+      margin-top: 24px; }
       @media (max-width: 999px) {
         .question-area .main-wrapper .question-page {
           margin-top: 16px; } }
@@ -1323,7 +1376,7 @@
           align-items: center;
           border: 1px solid #E2E8F0;
           border-radius: 8px;
-          padding: 22px;
+          padding: 16px;
           gap: 16px;
           cursor: pointer;
           background: #fff;
@@ -1368,12 +1421,12 @@
             .question-area .main-wrapper .question-page .options-list .option-card .option-text .option-sub {
               font-size: 13px;
               color: #4F5D75;
-              line-height: 20px; }
+              line-height: 19px; }
     .question-area .main-wrapper .quiz-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 40px; }
+      margin-top: 32px; }
       @media (max-width: 999px) {
         .question-area .main-wrapper .quiz-footer {
           margin-top: 24px; } }
@@ -1999,6 +2052,7 @@
       color: #061327; }
     .booking-section .slots-pane .pane-sub {
       font-size: 11px;
+      line-height: 20px;
       color: #64748B; }
     .booking-section .slots-pane .time-slot-btn {
       width: 100%;
@@ -2639,6 +2693,12 @@ textarea,
   list-style: none;
   color: #3B3B3B;
   font: normal 400 14px/28px "IBM Plex Sans Arabic", sans-serif; }
+
+html {
+  scroll-behavior: auto; }
+
+section[id] {
+  scroll-margin-top: 80px; }
 
 ::-webkit-scrollbar {
   width: 5px;
