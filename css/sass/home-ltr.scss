@@ -141,3 +141,35 @@ body {}
         direction: rtl;
     }
 }
+
+.hero-section {
+    .item {
+        .hero-cta-group {
+            .bottom {
+                order: 2;
+                span {
+                    order: 2;
+                }
+            }
+        }
+    }
+}
+
+.question-area {
+    .main-wrapper {
+        .content-area {
+            .intro-box {
+                .intro-header {
+                    .big-number {
+                        order: 2;
+                    }
+                }
+                .bottom {
+                    span {
+                        order: 2;
+                    }
+                }
+            }
+        }
+    }
+}

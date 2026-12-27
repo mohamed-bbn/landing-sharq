@@ -257,7 +257,7 @@
         zoom: 80%; } }
     @media (max-width: 550px) {
       .hero-section .item .floating-score-badge {
-        zoom: 90%; } }
+        display: none; } }
     .hero-section .item .floating-score-badge.badge-top-right {
       top: 28px;
       right: -90px; }
@@ -325,6 +325,10 @@
   @media (max-width: 767px) {
     .hero-assessment {
       min-height: inherit; } }
+  .hero-assessment .eyebrow-line-badge {
+    padding: 0px; }
+    .hero-assessment .eyebrow-line-badge::before {
+      display: none; }
   .hero-assessment::before {
     display: none; }
   .hero-assessment .textquestions {
@@ -578,6 +582,10 @@
   @media (max-width: 767px) {
     .cons-section {
       min-height: inherit; } }
+  .cons-section .eyebrow-line-badge {
+    padding: 0px; }
+    .cons-section .eyebrow-line-badge::before {
+      display: none; }
   .cons-section:before {
     display: none; }
   .cons-section .container {
@@ -883,5 +891,15 @@ body :is(p, li, a, button, label, span, div, h1, h2, h3, h4, h5, h6):not(:has(*)
 
 .hero-assessment .monitor-frame {
   direction: rtl; }
+
+.hero-section .item .hero-cta-group .bottom {
+  order: 2; }
+  .hero-section .item .hero-cta-group .bottom span {
+    order: 2; }
+
+.question-area .main-wrapper .content-area .intro-box .intro-header .big-number {
+  order: 2; }
+.question-area .main-wrapper .content-area .intro-box .bottom span {
+  order: 2; }
 
 /*# sourceMappingURL=home-ltr.css.map */

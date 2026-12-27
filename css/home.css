@@ -257,7 +257,7 @@
         zoom: 80%; } }
     @media (max-width: 550px) {
       .hero-section .item .floating-score-badge {
-        zoom: 90%; } }
+        display: none; } }
     .hero-section .item .floating-score-badge.badge-top-right {
       top: 28px;
       right: -90px; }
@@ -325,6 +325,10 @@
   @media (max-width: 767px) {
     .hero-assessment {
       min-height: inherit; } }
+  .hero-assessment .eyebrow-line-badge {
+    padding: 0px; }
+    .hero-assessment .eyebrow-line-badge::before {
+      display: none; }
   .hero-assessment::before {
     display: none; }
   .hero-assessment .textquestions {
@@ -578,6 +582,10 @@
   @media (max-width: 767px) {
     .cons-section {
       min-height: inherit; } }
+  .cons-section .eyebrow-line-badge {
+    padding: 0px; }
+    .cons-section .eyebrow-line-badge::before {
+      display: none; }
   .cons-section:before {
     display: none; }
   .cons-section .container {
@@ -794,16 +802,15 @@
         grid-template-columns: repeat(1, 1fr);
         gap: 32px; } }
   @media (max-width: 999px) {
-    .fields-section .eyebrow-line-badge {
-      text-align: center;
+    .fields-section .slogintext {
+      display: flex;
+      align-items: center;
       justify-content: center;
       position: absolute;
       top: 0px;
-      width: 120px;
-      margin: 0px auto;
-      right: 0px;
-      left: 0px;
-      color: #061327; } }
+      width: 100%; }
+      .fields-section .slogintext .eyebrow-line-badge {
+        color: #061327; } }
   .fields-section .item-number {
     display: flex;
     align-items: center;
@@ -851,7 +858,8 @@
     @media (max-width: 999px) {
       .fields-section .text {
         text-align: center;
-        margin-top: 12px; } }
+        margin-top: 12px;
+        line-height: 160%; } }
 
 .areas-section {
   padding: 96px 0px; }
@@ -863,7 +871,15 @@
       margin-bottom: 32px !important; } }
   .areas-section .eyebrow-line-badge {
     margin: 0px auto;
-    max-width: fit-content; }
+    max-width: fit-content;
+    padding: 0px; }
+    .areas-section .eyebrow-line-badge:before {
+      display: none; }
+    @media (max-width: 999px) {
+      .areas-section .eyebrow-line-badge {
+        padding-inline-start: 20px; }
+        .areas-section .eyebrow-line-badge:before {
+          display: block; } }
   .areas-section .title {
     margin-top: 16px; }
   .areas-section .rowbox {
@@ -1004,6 +1020,15 @@
       .experience-section .container {
         grid-template-columns: repeat(1, 1fr);
         gap: 32px; } }
+  .experience-section .eyebrow-line-badge {
+    padding: 0px; }
+    .experience-section .eyebrow-line-badge:before {
+      display: none; }
+    @media (max-width: 999px) {
+      .experience-section .eyebrow-line-badge {
+        padding-inline-start: 20px; }
+        .experience-section .eyebrow-line-badge:before {
+          display: block; } }
   .experience-section .item-number {
     display: flex;
     align-items: center;
@@ -1015,7 +1040,8 @@
     box-shadow: 0px 12px 24px -4px #06132714; }
     @media (max-width: 999px) {
       .experience-section .item-number {
-        max-width: 258px;
+        width: 100%;
+        max-width: 385px;
         margin: 0px auto;
         text-align: center;
         order: -1;
@@ -1088,11 +1114,22 @@
   @media (max-width: 999px) {
     .faq-section {
       padding: 56px 0px; } }
+  @media (max-width: 999px) {
+    .faq-section .slogintext {
+      display: flex;
+      align-items: center;
+      justify-content: center; } }
   .faq-section .eyebrow-line-badge {
     padding: 0px;
     justify-content: center; }
     .faq-section .eyebrow-line-badge::before {
       display: none; }
+    @media (max-width: 999px) {
+      .faq-section .eyebrow-line-badge {
+        color: #061327;
+        padding-inline-start: 20px; }
+        .faq-section .eyebrow-line-badge:before {
+          display: block; } }
   .faq-section .faq-list {
     margin: 48px auto 0px auto;
     max-width: 800px; }
@@ -2694,8 +2731,9 @@ textarea,
   color: #3B3B3B;
   font: normal 400 14px/28px "IBM Plex Sans Arabic", sans-serif; }
 
-html {
-  scroll-behavior: auto; }
+html,
+body {
+  scroll-behavior: auto !important; }
 
 section[id] {
   scroll-margin-top: 80px; }

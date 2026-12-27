@@ -128,7 +128,7 @@
                 // display: none;
             }
             @media (max-width: 550px) {
-                zoom: 90%;
+                display: none;
             }
             &.badge-top-right {
                 top: 28px;
@@ -196,6 +196,12 @@
     min-height: 720px;
     @media (max-width: 767px) {
         min-height: inherit;
+    }
+    .eyebrow-line-badge {
+        padding: $zero;
+        &::before {
+            display: none;
+        }
     }
     &::before {
         display: none;
@@ -496,6 +502,12 @@
     min-height: 490px;
     @media (max-width: 767px) {
         min-height: inherit;
+    }
+    .eyebrow-line-badge {
+        padding: $zero;
+        &::before {
+            display: none;
+        }
     }
     &:before {
         display: none;

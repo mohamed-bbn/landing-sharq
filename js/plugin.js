@@ -1,62 +1,162 @@
 $(window).on("load", function() {
+    const $window = $(window);
 
-    $(window).scroll(function() {
-        if ($(this).scrollTop() > 1) {
-            $('.header').addClass("sticky");
+    // Sticky Header
+    $window.on("scroll", function() {
+        if ($window.scrollTop() > 1) {
+            $(".header").addClass("sticky");
         } else {
-            if ($(this).scrollTop() < 1) {
-                $('.header').removeClass("sticky");
-            }
+            $(".header").removeClass("sticky");
         }
     });
 
-    // Menu
-    const $drawer = $(".menu-drawer");
-    const $overlay = $(".overlay");
-    const toggleDrawer = (isOpen) => {
-        $drawer.toggleClass("active", isOpen);
-        $overlay.toggleClass("show", isOpen);
-    };
-    $(".iconmenu").on("click", () => toggleDrawer(true));
-    $(".closeDrawerBtn, .overlay").on("click", () => toggleDrawer(false));
 
-    // Scroll
-    $(function() {
-        const $window = $(window);
-        const $links = $('.menu-body .nav-link');
-        const sections = Array.from(document.querySelectorAll('section[id]'));
+    // Menu, Drawer & Unified Smooth Scroll
+    (function() {
+        const $links = $(".menu-body .nav-link");
+        const sections = Array.from(document.querySelectorAll("section[id]"));
+        const $drawer = $(".menu-drawer");
+        const $overlay = $(".overlay");
+        const $scrollTopBtn = $(".scrollTopBtn");
 
-        const $drawer = $('.menu-drawer');
-        const $overlay = $('.overlay');
+        let scrollRafId = null;
+
+        function getScrollContainer() {
+            return document.scrollingElement || document.documentElement;
+        }
+
+        function getScrollY() {
+            const el = getScrollContainer();
+            return Math.max(
+                window.scrollY || 0,
+                window.pageYOffset || 0,
+                document.documentElement.scrollTop || 0,
+                document.body ? document.body.scrollTop : 0,
+                el ? el.scrollTop : 0
+            );
+        }
+
+        function setScrollY(y) {
+            const val = Math.max(0, Math.round(y));
+            const el = getScrollContainer();
+            if (el) el.scrollTop = val;
+            if (document.body) document.body.scrollTop = val;
+            document.documentElement.scrollTop = val;
+            window.scrollTo(0, val);
+        }
+
+        function cancelSmoothScroll() {
+            if (scrollRafId !== null) {
+                cancelAnimationFrame(scrollRafId);
+                scrollRafId = null;
+            }
+        }
+
+        ["wheel", "touchstart", "keydown"].forEach(function(evtName) {
+            window.addEventListener(evtName, cancelSmoothScroll, { passive: true });
+        });
+
+        function getHeaderOffset() {
+            const header = document.querySelector("header");
+            if (!header) return 0;
+            const pos = window.getComputedStyle(header).position;
+            return (pos === "fixed" || pos === "sticky") ? header.offsetHeight : 0;
+        }
+
+        function forceSmoothScrollTo(targetY, duration = 450) {
+            cancelSmoothScroll();
+
+            const el = getScrollContainer();
+            const prevBehavior = el ? el.style.scrollBehavior : "";
+            if (el) el.style.scrollBehavior = "auto";
+
+            const maxScroll = Math.max(
+                0,
+                (el ? el.scrollHeight : document.documentElement.scrollHeight) - window.innerHeight
+            );
+            const startY = getScrollY();
+            const endY = Math.max(0, Math.min(targetY, maxScroll));
+            const diff = endY - startY;
+
+            if (Math.abs(diff) < 2) {
+                if (el) el.style.scrollBehavior = prevBehavior;
+                return;
+            }
+
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                setScrollY(endY);
+                if (el) el.style.scrollBehavior = prevBehavior;
+                return;
+            }
+
+            const startTime = performance.now();
+
+            function step(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = progress < 0.5 ?
+                    4 * progress * progress * progress :
+                    1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+                setScrollY(startY + diff * ease);
+
+                if (progress < 1) {
+                    scrollRafId = requestAnimationFrame(step);
+                } else {
+                    scrollRafId = null;
+                    if (el) el.style.scrollBehavior = prevBehavior;
+                }
+            }
+
+            scrollRafId = requestAnimationFrame(step);
+        }
 
         const toggleDrawer = (isOpen) => {
-            $drawer.toggleClass('active', isOpen);
-            $overlay.toggleClass('show', isOpen);
-            $('body').toggleClass('drawer-open', isOpen);
+            $drawer.toggleClass("active", isOpen);
+            $overlay.toggleClass("show", isOpen);
+            $("body").toggleClass("drawer-open", isOpen);
         };
 
-        $('.iconmenu').on('click', () => toggleDrawer(true));
-        $('.closeDrawerBtn, .overlay').on('click', () => toggleDrawer(false));
+        $(".iconmenu").on("click", () => toggleDrawer(true));
+        $(".closeDrawerBtn, .overlay").on("click", () => toggleDrawer(false));
 
         function setActive(id) {
             if (!id) return;
-            $links.removeClass('active');
-            $links.filter(`[href="#${id}"], [href$="#${id}"]`).addClass('active');
+            $links.removeClass("active");
+            $links.filter(`[href="#${id}"], [href$="#${id}"]`).addClass("active");
         }
 
-        $links.on('click', function() {
-            const href = $(this).attr('href') || '';
-            const hashIndex = href.indexOf('#');
+        $links.on("click", function(e) {
+            const href = $(this).attr("href") || "";
+            const hashIndex = href.indexOf("#");
+
             if (hashIndex !== -1) {
-                setActive(href.slice(hashIndex + 1));
+                const id = href.slice(hashIndex + 1);
+                const targetEl = document.getElementById(id);
+
+                if (targetEl) {
+                    const linkPath = href.split("#")[0];
+                    const currentPath = window.location.pathname;
+                    const samePage = !href.startsWith("http") &&
+                        (!linkPath || currentPath === linkPath || currentPath.endsWith("/" + linkPath));
+
+                    if (samePage) {
+                        e.preventDefault();
+                        const headerOffset = getHeaderOffset();
+                        const targetY = targetEl.getBoundingClientRect().top + getScrollY() - headerOffset;
+
+                        setActive(id);
+                        forceSmoothScrollTo(targetY);
+                    }
+                }
             }
 
-            if ($drawer.hasClass('active') || window.innerWidth <= 991) {
+            if ($drawer.hasClass("active") || window.innerWidth <= 991) {
                 toggleDrawer(false);
             }
         });
 
-        if ($links.length && sections.length) {
+        if ($links.length && sections.length && "IntersectionObserver" in window) {
             const observer = new IntersectionObserver(
                 (entries) => {
                     const visible = entries
@@ -67,73 +167,24 @@ $(window).on("load", function() {
                         setActive(visible[0].target.id);
                     }
                 }, {
-                    rootMargin: '-20% 0px -65% 0px',
+                    rootMargin: "-20% 0px -65% 0px",
                     threshold: 0
                 }
             );
 
             sections.forEach((sec) => observer.observe(sec));
 
-            const initialHash = window.location.hash.replace(/^#/, '');
+            const initialHash = window.location.hash.replace(/^#/, "");
             if (initialHash) {
                 setActive(initialHash);
             }
         }
 
-        const $scrollTopBtn = $('.scrollTopBtn');
         let scrollTicking = false;
 
         function updateScrollBtn() {
             if ($scrollTopBtn.length) {
-                $scrollTopBtn.toggleClass('show', window.scrollY > 800);
-            }
-            scrollTicking = false;
-        }
-
-        $window.on('scroll', function() {
-            if (!scrollTicking) {
-                scrollTicking = true;
-                requestAnimationFrame(updateScrollBtn);
-            }
-        });
-
-        updateScrollBtn();
-
-        $scrollTopBtn.on('click', function(e) {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    });
-
-    // FAQ Single-Open Accordion
-    $('.faq-header').on('click', function() {
-        const parentCard = $(this).closest('.faq-card');
-        const isAlreadyOpen = parentCard.hasClass('active');
-
-        $('.faq-card').not(parentCard).removeClass('active').find('.faq-body').slideUp(220);
-
-        if (isAlreadyOpen) {
-            parentCard.removeClass('active');
-            parentCard.find('.faq-body').slideUp(220);
-        } else {
-            parentCard.addClass('active');
-            parentCard.find('.faq-body').slideDown(220);
-        }
-    });
-
-
-    // Footer
-    $(function() {
-        const $window = $(window);
-        const $scrollTopBtn = $(".scrollTopBtn");
-        let scrollTicking = false;
-
-        function updateScrollBtn() {
-            if ($scrollTopBtn.length) {
-                $scrollTopBtn.toggleClass("show", window.scrollY > 800);
+                $scrollTopBtn.toggleClass("show", getScrollY() > 800);
             }
             scrollTicking = false;
         }
@@ -147,36 +198,43 @@ $(window).on("load", function() {
 
         updateScrollBtn();
 
-        $scrollTopBtn.on("click", function(e) {
+        $scrollTopBtn.off("click").on("click", function(e) {
             e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+            forceSmoothScrollTo(0);
         });
+    })();
+
+    // FAQ Single-Open Accordion
+    $(".faq-header").on("click", function() {
+        const parentCard = $(this).closest(".faq-card");
+        const isAlreadyOpen = parentCard.hasClass("active");
+
+        $(".faq-card").not(parentCard).removeClass("active").find(".faq-body").slideUp(220);
+
+        if (isAlreadyOpen) {
+            parentCard.removeClass("active");
+            parentCard.find(".faq-body").slideUp(220);
+        } else {
+            parentCard.addClass("active");
+            parentCard.find(".faq-body").slideDown(220);
+        }
     });
 
-    // Number
-    $(function() {
+    // Number Counters
+    (function() {
         const $grid = $(".stats-grid");
         const $counters = $(".stat-value");
         let hasAnimated = false;
 
         function runCounters() {
-            if (hasAnimated || !$counters.length) {
-                return;
-            }
+            if (hasAnimated || !$counters.length) return;
             hasAnimated = true;
 
             $counters.each(function() {
                 const $el = $(this);
                 const target = parseInt($el.data("target"), 10) || 0;
 
-                $({
-                    count: 0
-                }).animate({
-                    count: target
-                }, {
+                $({ count: 0 }).animate({ count: target }, {
                     duration: 1400,
                     easing: "swing",
                     step: function(now) {
@@ -190,11 +248,9 @@ $(window).on("load", function() {
         }
 
         function checkScroll() {
-            if (!$grid.length || hasAnimated) {
-                return;
-            }
+            if (!$grid.length || hasAnimated) return;
 
-            const windowBottom = $(window).scrollTop() + $(window).height();
+            const windowBottom = $window.scrollTop() + $window.height();
             const gridTop = $grid.offset().top;
 
             if (windowBottom >= gridTop + 60) {
@@ -202,56 +258,50 @@ $(window).on("load", function() {
             }
         }
 
-        $(window).on("scroll resize", checkScroll);
+        $window.on("scroll resize", checkScroll);
         checkScroll();
-    });
+    })();
 
-    $(function() {
-        // Sidebar icon active toggle
+    // Sidebar & Score Counter
+    (function() {
         $(".nav-item").on("click", function() {
             $(".nav-item").removeClass("active");
             $(this).addClass("active");
         });
 
-        // Smooth score count-up on load
         const $score = $(".score-number");
-        const targetScore = parseInt($score.data("score"), 10) || 72;
+        if ($score.length) {
+            const targetScore = parseInt($score.data("score"), 10) || 72;
 
-        $({
-            val: 0
-        }).animate({
-            val: targetScore
-        }, {
-            duration: 1200,
-            easing: "swing",
-            step: function(now) {
-                $score.text(Math.floor(now));
-            },
-            complete: function() {
-                $score.text(targetScore);
-            }
-        });
-    });
+            $({ val: 0 }).animate({ val: targetScore }, {
+                duration: 1200,
+                easing: "swing",
+                step: function(now) {
+                    $score.text(Math.floor(now));
+                },
+                complete: function() {
+                    $score.text(targetScore);
+                }
+            });
+        }
+    })();
 
-    $(function() {
+    // Quiz, Survey & Lead Form
+    (function() {
         const $questionPages = $("#quizStage .question-page");
         const totalQuestions = $questionPages.length;
         const answers = {};
         const contextData = {};
         let currentQ = 1;
 
-        const resultisPageUrl = "result.html";
+        const resultPageUrl = "result.html";
 
         function detectLang() {
             const htmlLang = (document.documentElement.lang || "").trim().toLowerCase();
             const htmlDir = (document.documentElement.dir || "").trim().toLowerCase();
 
-            if (htmlLang.startsWith("ar") || htmlDir === "rtl") {
-                return "ar";
-            }
-            if (htmlLang.startsWith("en") || htmlDir === "ltr") {
-                return "en";
-            }
+            if (htmlLang.startsWith("ar") || htmlDir === "rtl") return "ar";
+            if (htmlLang.startsWith("en") || htmlDir === "ltr") return "en";
 
             const savedLang = (localStorage.getItem("lang") || localStorage.getItem("siteLang") || "").trim().toLowerCase();
             return savedLang.startsWith("en") ? "en" : "ar";
@@ -526,43 +576,43 @@ $(window).on("load", function() {
             } catch (err) {}
 
             setActiveStep(4);
-            window.location.href = resultisPageUrl;
+            window.location.href = resultPageUrl;
         });
 
         updateSurveyContinueBtn();
-    });
+    })();
 
-
-    $(function() {
+    // Bilingual Booking Calendar
+    (function() {
         const arMonths = [
-            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+            "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
         ];
         const enMonths = [
-            'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
         ];
         const enShortMonths = [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
         ];
-        const enWeekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-        const arWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+        const enWeekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const arWeekdays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 
         function detectLang() {
-            const htmlDir = (document.documentElement.dir || '').trim().toLowerCase();
-            const bodyDir = (document.body.dir || '').trim().toLowerCase();
-            const nearestDir = ($('#daysGrid').closest('[dir]').attr('dir') || '').trim().toLowerCase();
+            const htmlDir = (document.documentElement.dir || "").trim().toLowerCase();
+            const bodyDir = (document.body.dir || "").trim().toLowerCase();
+            const nearestDir = ($("#daysGrid").closest("[dir]").attr("dir") || "").trim().toLowerCase();
             const dir = htmlDir || nearestDir || bodyDir;
 
-            if (dir === 'rtl') return 'ar';
-            if (dir === 'ltr') return 'en';
+            if (dir === "rtl") return "ar";
+            if (dir === "ltr") return "en";
 
-            const htmlLang = (document.documentElement.lang || '').trim().toLowerCase();
-            if (htmlLang.startsWith('ar')) return 'ar';
-            if (htmlLang.startsWith('en')) return 'en';
+            const htmlLang = (document.documentElement.lang || "").trim().toLowerCase();
+            if (htmlLang.startsWith("ar")) return "ar";
+            if (htmlLang.startsWith("en")) return "en";
 
-            return 'ar';
+            return "ar";
         }
 
         const lang = detectLang();
@@ -606,14 +656,14 @@ $(window).on("load", function() {
 
         let monthIdx = currentMonth;
         let selectedDay = currentDay;
-        let selectedTime = '';
+        let selectedTime = "";
 
         function getDateObj(mObj, dayNum) {
             return new Date(mObj.year, mObj.monthIndex, dayNum);
         }
 
         function getMonthTitle(mObj) {
-            return lang === 'en' ? mObj.enName : mObj.arName;
+            return lang === "en" ? mObj.enName : mObj.arName;
         }
 
         function formatEnDate(mObj, dayNum) {
@@ -627,23 +677,23 @@ $(window).on("load", function() {
         }
 
         function formatDate(mObj, dayNum) {
-            return lang === 'en' ? formatEnDate(mObj, dayNum) : formatArDate(mObj, dayNum);
+            return lang === "en" ? formatEnDate(mObj, dayNum) : formatArDate(mObj, dayNum);
         }
 
         function renderCalendar() {
             const current = months[monthIdx];
-            $('#monthTitle').text(getMonthTitle(current));
-            $('#prevMonthBtn').prop('disabled', monthIdx === 0);
-            $('#nextMonthBtn').prop('disabled', monthIdx === months.length - 1);
+            $("#monthTitle").text(getMonthTitle(current));
+            $("#prevMonthBtn").prop("disabled", monthIdx === 0);
+            $("#nextMonthBtn").prop("disabled", monthIdx === months.length - 1);
 
-            const $grid = $('#daysGrid').empty();
+            const $grid = $("#daysGrid").empty();
 
             for (let i = 0; i < current.offset; i++) {
                 $grid.append('<button type="button" class="day-btn" disabled></button>');
             }
 
             for (let d = 1; d <= current.days; d++) {
-                const isSelected = d === selectedDay ? 'selected' : '';
+                const isSelected = d === selectedDay ? "selected" : "";
                 $grid.append(`<button type="button" class="day-btn ${isSelected}" data-day="${d}">${d}</button>`);
             }
         }
@@ -652,30 +702,30 @@ $(window).on("load", function() {
             const current = months[monthIdx];
             const formattedDate = formatDate(current, selectedDay);
 
-            $('#selectedDateLabel').text(i18n.selectedDate(formattedDate));
+            $("#selectedDateLabel").text(i18n.selectedDate(formattedDate));
 
             if (selectedTime) {
-                $('#bookingConfirmBox')
+                $("#bookingConfirmBox")
                     .html(i18n.confirmBooking(formattedDate, selectedTime))
                     .slideDown(180);
             }
         }
 
-        $(document).on('click', '.day-btn:not(:disabled)', function() {
-            selectedDay = Number($(this).data('day'));
-            $('.day-btn').removeClass('selected');
-            $(this).addClass('selected');
+        $(document).on("click", ".day-btn:not(:disabled)", function() {
+            selectedDay = Number($(this).data("day"));
+            $(".day-btn").removeClass("selected");
+            $(this).addClass("selected");
             updateConfirmation();
         });
 
-        $('.time-slot-btn').on('click', function() {
-            selectedTime = $(this).data('time');
-            $('.time-slot-btn').removeClass('active');
-            $(this).addClass('active');
+        $(".time-slot-btn").on("click", function() {
+            selectedTime = $(this).data("time");
+            $(".time-slot-btn").removeClass("active");
+            $(this).addClass("active");
             updateConfirmation();
         });
 
-        $('#nextMonthBtn').on('click', function() {
+        $("#nextMonthBtn").on("click", function() {
             if (monthIdx < months.length - 1) {
                 monthIdx++;
                 selectedDay = 1;
@@ -684,7 +734,7 @@ $(window).on("load", function() {
             }
         });
 
-        $('#prevMonthBtn').on('click', function() {
+        $("#prevMonthBtn").on("click", function() {
             if (monthIdx > 0) {
                 monthIdx--;
                 selectedDay = 1;
@@ -695,6 +745,5 @@ $(window).on("load", function() {
 
         renderCalendar();
         updateConfirmation();
-    });
-
-}); // END window.load
+    })();
+});

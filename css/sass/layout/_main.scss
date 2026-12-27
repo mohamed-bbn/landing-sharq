@@ -13,17 +13,15 @@
              gap: $com-spacing-7;
          }
      }
-     .eyebrow-line-badge {
+     .slogintext {
          @media (max-width: 999px) {
-             text-align: center;
-             justify-content: center;
+             @include flex;
              position: absolute;
              top: $zero;
-             width: 120px;
-             margin: $zero auto;
-             right: $zero;
-             left: $zero;
-             color: #061327;
+             width: $fullwidth;
+             .eyebrow-line-badge {
+                 color: #061327;
+             }
          }
      }
      .item-number {
@@ -75,6 +73,7 @@
          @media (max-width: 999px) {
              text-align: center;
              margin-top: $com-spacing-3;
+             line-height: 160%;
          }
      }
  }
@@ -99,6 +98,16 @@
      .eyebrow-line-badge {
          margin: $zero $auto;
          max-width: fit-content;
+         padding: $zero;
+         &:before {
+             display: none;
+         }
+         @media (max-width: 999px) {
+             padding-inline-start: $com-spacing-5;
+             &:before {
+                 display: block;
+             }
+         }
      }
      .title {
          margin-top: $com-spacing-4;
@@ -260,6 +269,18 @@
              gap: $com-spacing-7;
          }
      }
+     .eyebrow-line-badge {
+         padding: $zero;
+         &:before {
+             display: none;
+         }
+         @media (max-width: 999px) {
+             padding-inline-start: $com-spacing-5;
+             &:before {
+                 display: block;
+             }
+         }
+     }
      .item-number {
          @include flex;
          min-height: 287px;
@@ -268,7 +289,8 @@
          padding: $com-spacing-7;
          box-shadow: 0px 12px 24px -4px #06132714;
          @media (max-width: 999px) {
-             max-width: 258px;
+             width: $fullwidth;
+             max-width: 385px;
              margin: $zero $auto;
              text-align: center;
              order: -1;
@@ -346,11 +368,23 @@
      @media (max-width: 999px) {
          padding: 56px $zero;
      }
+     .slogintext {
+         @media (max-width: 999px) {
+             @include flex;
+         }
+     }
      .eyebrow-line-badge {
          padding: $zero;
          justify-content: center;
          &::before {
              display: none;
+         }
+         @media (max-width: 999px) {
+             color: #061327;
+             padding-inline-start: $com-spacing-5;
+             &:before {
+                 display: block;
+             }
          }
      }
      .faq-list {
