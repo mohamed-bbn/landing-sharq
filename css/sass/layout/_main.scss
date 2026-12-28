@@ -3,6 +3,10 @@
      align-items: center;
      background: #F3F6FB;
      min-height: 397px;
+     @media (max-width: 999px) {
+         padding: 56px $zero;
+         min-height: inherit;
+     }
      .container {
          display: grid;
          grid-template-columns: 1fr 360px;
@@ -14,6 +18,9 @@
          }
      }
      .slogintext {
+         .eyebrow-line-badge {
+             line-height: 100%
+         }
          @media (max-width: 999px) {
              @include flex;
              position: absolute;
@@ -21,6 +28,7 @@
              width: $fullwidth;
              .eyebrow-line-badge {
                  color: #061327;
+                 margin-inline-start: -32px
              }
          }
      }
@@ -43,49 +51,59 @@
              font-size: 68px;
              font-weight: 700;
              color: $red;
-             line-height: 1;
-             margin-bottom: 6px;
+             line-height: 100%;
+             margin-bottom: $com-spacing-4;
              @media (min-width: 1600px) {
                  font-size: 78px;
              }
              @media (max-width: 999px) {
-                 margin-top: $com-spacing-8;
+                 margin: $com-spacing-8 $zero $com-spacing-7 $zero;
+                 font-size: 64px;
              }
          }
          .stat-label-dark {
              font-size: 16px;
              font-weight: 700;
+             line-height: 100%;
              color: #1C2434;
+             @media (max-width: 999px) {
+                 font-size: 14px;
+             }
          }
      }
      .title {
          margin-top: $com-spacing-6;
+         line-height: 44px;
          @media (max-width: 999px) {
              text-align: center;
              margin: $zero;
+             font-size: 20px;
+             line-height: 140%;
          }
      }
      .text {
          margin-top: $com-spacing-6;
+         line-height: 160%;
          @media (min-width: 1600px) {
              font-size: 16px;
          }
          @media (max-width: 999px) {
              text-align: center;
-             margin-top: $com-spacing-3;
-             line-height: 160%;
+             //  margin-top: $com-spacing-3;
          }
      }
  }
  
  .areas-section {
      padding: 96px $zero;
+     background: $white;
      @media (max-width: 999px) {
          padding: 56px $zero;
      }
-     .text-center.mb-5 {
+     .text-center {
+         margin-bottom: $com-spacing-8;
          @media (max-width: 999px) {
-             margin-bottom: $com-spacing-7 !important;
+             margin-bottom: $com-spacing-7;
          }
      }
      //  .eyebrow-line-badge {
@@ -95,22 +113,29 @@
      //          display: none;
      //      }
      //  }
-     .eyebrow-line-badge {
-         margin: $zero $auto;
-         max-width: fit-content;
-         padding: $zero;
-         &:before {
-             display: none;
-         }
-         @media (max-width: 999px) {
-             padding-inline-start: $com-spacing-5;
+     .slogintext {
+         @include flex;
+         .eyebrow-line-badge {
+             padding: $zero;
+             line-height: 100%;
              &:before {
-                 display: block;
+                 display: none;
+             }
+             @media (max-width: 999px) {
+                 padding-inline-start: $com-spacing-5;
+                 margin-inline-start: -32px;
+                 &:before {
+                     display: block;
+                 }
              }
          }
      }
      .title {
          margin-top: $com-spacing-4;
+         //  
+         @media (max-width: 999px) {
+             line-height: 100%;
+         }
      }
      .rowbox {
          display: grid;
@@ -132,6 +157,9 @@
          padding: $com-spacing-6;
          height: $fullwidth;
          @include transition(all 0.5s ease-in-out 0s);
+         @media (max-width: 999px) {
+             padding: $com-spacing-5;
+         }
          &:hover {
              transform: translateY(-3px);
              box-shadow: 0 10px 25px rgba(11, 31, 58, 0.07);
@@ -141,13 +169,30 @@
              color: $red;
              font-size: 16px;
              font-weight: 700;
+             line-height: 100%;
              margin-bottom: $com-spacing-4;
+             @media (max-width: 999px) {
+                 font-size: 14px;
+                 margin-bottom: $com-spacing-3;
+             }
          }
          .title {
              font-size: 18px;
+             line-height: 100%;
              margin-bottom: $com-spacing-4;
+             @media (max-width: 999px) {
+                 font-size: 16px;
+                 margin-bottom: $com-spacing-3;
+             }
          }
-         .area-desc {}
+         .area-desc {
+             line-height: 22px;
+             color: #4F5D75;
+             @media (max-width: 999px) {
+                 font-size: 13px;
+                 line-height: 150%;
+             }
+         }
      }
  }
  
@@ -157,8 +202,16 @@
      background: linear-gradient(180deg, #040D1A 0%, #0A1E36 100%);
      color: $white;
      min-height: 640px;
+     @media (max-width: 999px) {
+         min-height: inherit;
+         padding: 56px $zero;
+     }
      .eyebrow-line-badge {
          padding: $zero;
+         line-height: 100%;
+         @media (max-width: 999px) {
+             font-size: 14px;
+         }
          &::before {
              display: none;
          }
@@ -176,23 +229,28 @@
      .item {
          .title {
              color: $white;
+             font-size: 44px;
+             line-height: 130%;
              margin-top: $com-spacing-6;
              @media (max-width: 999px) {
+                 font-size: 26px;
                  margin-top: $com-spacing-5;
              }
          }
          .text {
              color: #ABC4D6;
              margin-top: $com-spacing-6;
-             @media (min-width: 1600px) {
-                 font-size: 16px;
-             }
+             font-size: 16px;
+             line-height: 160%;
+             @media (min-width: 1600px) {}
              @media (max-width: 999px) {
+                 color: #8D9CB0;
+                 font-size: 14px;
                  margin-top: $com-spacing-5;
              }
          }
          .bottom {
-             min-width: 161px;
+             min-width: 162px;
              height: 56px;
              border-radius: 12px;
              font-size: 16px;
@@ -204,6 +262,7 @@
              @media (max-width: 999px) {
                  margin-top: $com-spacing-5;
                  font-size: 14px;
+                 border-radius: 8px;
              }
              @media (max-width: 520px) {
                  min-width: $fullwidth;
@@ -225,6 +284,7 @@
                  color: $white;
                  font-size: 18px;
                  font-weight: 600;
+                 line-height: 100%;
                  border-bottom: 1px solid #FFFFFF0A;
                  &:last-child {
                      border: $zero;
@@ -243,7 +303,7 @@
                          margin: $zero;
                          position: absolute;
                          inset-inline-end: 24px;
-                         font-size: 15px;
+                         font-size: 14px;
                      }
                  }
              }
@@ -252,7 +312,8 @@
  }
  
  .experience-section {
-     padding: 128px $zero;
+     padding: 96px $zero;
+     background: $white;
      @media (max-width: 999px) {
          padding: 56px $zero;
      }
@@ -271,6 +332,7 @@
      }
      .eyebrow-line-badge {
          padding: $zero;
+         line-height: 100%;
          &:before {
              display: none;
          }
@@ -303,13 +365,18 @@
          .sharq-group {
              @include flex;
              font-size: 13px;
+             line-height: 100%;
              color: #8D9CB0;
              margin-bottom: $com-spacing-6;
-             @media (min-width: 1600px) {}
+             @media (max-width: 999px) {
+                 font-size: 14px;
+                 margin-bottom: $com-spacing-4;
+             }
          }
          .title {
              @include flex;
              font-size: 64px;
+             line-height: 100%;
              color: #42D8FF;
              @media (max-width: 999px) {
                  font-size: 48px;
@@ -318,8 +385,11 @@
          .text {
              text-align: center;
              color: $white;
+             font-size: 18px;
+             line-height: 100%;
              margin-top: $com-spacing-6;
              @media (max-width: 999px) {
+                 font-size: 16px;
                  margin-top: $com-spacing-4;
              }
          }
@@ -334,30 +404,40 @@
          }
          li {
              @include flex;
+             text-align: center;
              background: #FFFDFD;
              border: 0.89px solid #CDCDCD;
              border-radius: 60px;
+             font-size: 14.3px;
+             line-height: 160%;
              padding: $com-spacing-2;
-             max-height: 39px;
+             min-width: 143.66px;
+             min-height: 39.8px;
              @media (max-width: 520px) {
                  width: $fullwidth;
+                 min-height: 40px;
                  margin-top: 10px;
+                 font-size: 13px;
+                 line-height: 100%;
              }
          }
      }
      .title {
-         margin-top: $com-spacing-6;
+         margin-top: 22px;
          @media (max-width: 999px) {
+             font-size: 24px;
              margin: $zero;
+             margin-top: $com-spacing-4;
          }
      }
      .text {
-         margin-top: $com-spacing-6;
+         margin-top: 22px;
+         line-height: 160%;
          @media (min-width: 1600px) {
              font-size: 16px;
          }
          @media (max-width: 999px) {
-             margin-top: $com-spacing-3;
+             margin-top: $com-spacing-4;
          }
      }
  }
@@ -374,6 +454,8 @@
          }
      }
      .eyebrow-line-badge {
+         font-size: 13px;
+         line-height: 100%;
          padding: $zero;
          justify-content: center;
          &::before {
@@ -382,9 +464,17 @@
          @media (max-width: 999px) {
              color: #061327;
              padding-inline-start: $com-spacing-5;
+             //  margin-inline-start: -32px;
              &:before {
                  display: block;
              }
+         }
+     }
+     .title {
+         line-height: 100%;
+         margin-top: $com-spacing-4;
+         @media (max-width: 999px) {
+             font-size: 24px;
          }
      }
      .faq-list {
@@ -422,10 +512,12 @@
              justify-content: space-between;
              font-weight: 700;
              font-size: 16px;
+             line-height: 100%;
              color: #1C2434;
              user-select: none;
              transition: color 0.2s ease;
              @media (max-width: 999px) {
+                 font-size: 14px;
                  padding: $com-spacing-4;
              }
              svg {
@@ -435,8 +527,13 @@
          }
          .faq-body {
              display: none;
+             line-height: 22px;
+             color: #4F5D75;
              padding: $zero 18px 18px 18px;
-             font-size: 0.92rem;
+             @media (max-width: 999px) {
+                 font-size: 13px;
+                 line-height: 150%;
+             }
          }
      }
  }
@@ -448,42 +545,47 @@
      background: linear-gradient(90deg, #061327 0%, #0A2040 100%);
      @media (max-width: 999px) {
          min-height: inherit;
+         padding: $com-spacing-8 $zero;
      }
      .container {
          display: flex;
          align-items: center;
          justify-content: space-between;
          gap: $com-spacing-7;
-         @media (max-width: 767px) {
+         @media (max-width: 999px) {
              display: block;
          }
      }
      .title {
+         font-size: 32px;
+         line-height: 44px;
          color: $white;
-         @media (max-width: 767px) {
+         @media (max-width: 999px) {
+             font-size: 24px;
+             line-height: 140%;
              text-align: center;
          }
      }
      .text {
          margin-top: $com-spacing-3;
          color: #FFFFFFB3;
+         line-height: 24px;
          @media (min-width: 1600px) {
              font-size: 16px;
          }
-         @media (max-width: 767px) {
+         @media (max-width: 999px) {
              text-align: center;
+             line-height: 150%;
          }
      }
      .bottom {
-         width: 145px;
+         width: 147px;
          height: 56px;
          font-size: 16px;
+         font-weight: 500;
          border-radius: 12px;
          box-shadow: 0px 8px 24px 0px #FE3B4E40;
-         span {
-             font-size: 14px;
-         }
-         @media (max-width: 767px) {
+         @media (max-width: 999px) {
              width: $fullwidth;
              height: 45px;
              border-radius: 8px;
@@ -996,6 +1098,7 @@
  
  .result-area {
      padding: 100px $zero;
+     background: $white;
      @media (max-width: 999px) {
          padding: $com-spacing-7 $zero;
      }
@@ -1025,6 +1128,7 @@
          .text {
              font-size: 15px;
              color: #5C6F84;
+             line-height: 160%;
              margin-bottom: $com-spacing-7;
              @media (max-width: 999px) {
                  margin-bottom: $com-spacing-4;
@@ -1102,7 +1206,7 @@
              .text {
                  font-size: 15px;
                  color: #94A9C0;
-                 line-height: 1.7;
+                 line-height: 160%;
              }
          }
          .cta-actions {
@@ -1140,6 +1244,7 @@
              }
              .btn-outline {
                  @include flex;
+                 gap: $com-spacing-1;
                  width: $fullwidth;
                  height: 40px;
                  background-color: transparent;
@@ -1162,6 +1267,7 @@
  
  .strip-bar {
      border-bottom: 1px solid #E2E8F0;
+     background: $white;
      .container {
          display: grid;
          grid-template-columns: repeat(3, 1fr);
@@ -1228,6 +1334,7 @@
          .text {
              color: #64748B;
              font-size: 16px;
+             line-height: 160%;
              @media (max-width: 999px) {
                  font-size: 14px;
              }
@@ -1429,6 +1536,7 @@
  
  .wa-banner {
      padding: $com-spacing-8 $zero;
+     background: $white;
      .cta-actions {
          min-width: 221px;
      }
@@ -1448,6 +1556,7 @@
              }
              .text {
                  font-size: 14px;
+                 line-height: 160%;
              }
          }
          .bottom {
@@ -1609,6 +1718,7 @@
  
  .muted-section {
      padding: 50px $zero;
+     background: $white;
      @media (max-width: 767px) {
          padding: $com-spacing-6 $zero;
      }
@@ -1699,15 +1809,16 @@
          display: flex;
          justify-content: space-between;
          align-items: center;
-         flex-wrap: wrap;
          gap: $com-spacing-3;
          margin-bottom: $com-spacing-6;
+         @media (max-width: 999px) {
+             flex-wrap: wrap;
+         }
          .step-code {
              display: block;
              font-weight: 600;
              color: $red;
              margin-bottom: $com-spacing-3;
-             @media (max-width: 999px) {}
          }
          .title {
              color: $dark;
@@ -1715,6 +1826,7 @@
          }
          p {
              color: #5C6E88;
+             line-height: 160%;
              @media (min-width: 1600px) {
                  font-size: 16px;
              }
@@ -1861,7 +1973,7 @@
          .text {
              font-size: 15px;
              color: #94A9C0;
-             line-height: 1.7;
+             line-height: 160%;
          }
      }
      .cta-actions {
@@ -1905,6 +2017,7 @@
          }
          .btn-outline {
              @include flex;
+             gap: $com-spacing-1;
              width: $fullwidth;
              height: 40px;
              background-color: transparent;
@@ -1922,4 +2035,10 @@
              }
          }
      }
+ }
+ 
+ .btn-back,
+ .btn-continue,
+ .btn-submit {
+     flex-shrink: 0;
  }

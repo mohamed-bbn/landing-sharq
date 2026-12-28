@@ -39,8 +39,6 @@ body :is(p, li, a, button, label, span, div, h1, h2, h3, h4, h5, h6):not(:has(*)
 body {}
 
 .che-box {
-    padding-right: $zero !important;
-    padding-left: 22px !important;
     input[type="radio"],
     input[type="checkbox"] {
         left: $auto !important;
@@ -63,11 +61,18 @@ body {}
     rotate: 180deg;
 }
 
-.bottom {
-    width: auto !important;
-    span {
+.bottom,
+.btn-back,
+.btn-continue,
+.btn-submit {
+    svg {
         rotate: 180deg !important;
     }
+}
+
+.header .itemaction .bottom,
+.bottom-cta-section .bottom {
+    width: auto;
 }
 
 .question-area .main-wrapper .content-area .intro-box .bottom {
@@ -75,17 +80,6 @@ body {}
 }
 
 .question-area .bottom #nextBtnText {
-    rotate: 0deg !important;
-}
-
-.btn-back,
-.btn-submit {
-    span {
-        rotate: 180deg !important;
-    }
-}
-
-#prevBtnText {
     rotate: 0deg !important;
 }
 
@@ -142,34 +136,8 @@ body {}
     }
 }
 
-.hero-section {
-    .item {
-        .hero-cta-group {
-            .bottom {
-                order: 2;
-                span {
-                    order: 2;
-                }
-            }
-        }
-    }
-}
-
-.question-area {
-    .main-wrapper {
-        .content-area {
-            .intro-box {
-                .intro-header {
-                    .big-number {
-                        order: 2;
-                    }
-                }
-                .bottom {
-                    span {
-                        order: 2;
-                    }
-                }
-            }
-        }
+.bottom.green {
+    svg {
+        rotate: 0deg !important;
     }
 }

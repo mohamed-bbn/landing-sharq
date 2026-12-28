@@ -35,6 +35,14 @@ body {
     scroll-behavior: auto !important;
 }
 
+body {
+    padding-top: 82px;
+    background: $dark;
+    @media (max-width: 999px) {
+        padding-top: 60.84px;
+    }
+}
+
 section[id] {
     scroll-margin-top: 80px;
 }

@@ -2,13 +2,13 @@ $(window).on("load", function() {
     const $window = $(window);
 
     // Sticky Header
-    $window.on("scroll", function() {
-        if ($window.scrollTop() > 1) {
-            $(".header").addClass("sticky");
-        } else {
-            $(".header").removeClass("sticky");
-        }
-    });
+    // $window.on("scroll", function() {
+    //     if ($window.scrollTop() > 1) {
+    //         $(".header").addClass("sticky");
+    //     } else {
+    //         $(".header").removeClass("sticky");
+    //     }
+    // });
 
 
     // Menu, Drawer & Unified Smooth Scroll
