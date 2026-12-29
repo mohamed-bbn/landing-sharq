@@ -123,7 +123,7 @@
              }
              @media (max-width: 999px) {
                  padding-inline-start: $com-spacing-5;
-                 margin-inline-start: -32px;
+                 margin-inline-start: -6px;
                  &:before {
                      display: block;
                  }
@@ -134,7 +134,7 @@
          margin-top: $com-spacing-4;
          //  
          @media (max-width: 999px) {
-             line-height: 100%;
+             line-height: 33px;
          }
      }
      .rowbox {
@@ -180,8 +180,10 @@
              font-size: 18px;
              line-height: 100%;
              margin-bottom: $com-spacing-4;
-             @media (max-width: 999px) {
+             @media (max-width: 1199px) {
                  font-size: 16px;
+             }
+             @media (max-width: 999px) {
                  margin-bottom: $com-spacing-3;
              }
          }
@@ -586,7 +588,7 @@
          border-radius: 12px;
          box-shadow: 0px 8px 24px 0px #FE3B4E40;
          @media (max-width: 999px) {
-             width: $fullwidth;
+             width: $fullwidth !important;
              height: 45px;
              border-radius: 8px;
              margin-top: $com-spacing-6;
@@ -629,18 +631,26 @@
                  width: $fullwidth;
                  padding: $com-spacing-4;
              }
+             @media (max-width:767px) {
+                 //  padding: $com-spacing-3;
+             }
              .steps-list {
                  display: flex;
                  flex-direction: column;
                  gap: $com-spacing-4;
                  @media (max-width: 999px) {
                      flex-direction: initial;
+                     justify-content: space-around;
+                 }
+                 @media (max-width:676px) {
+                     gap: $com-spacing-2;
                  }
                  .step-item {
                      position: relative;
                      font-weight: 700;
                      color: #8D9CB0;
                      padding-inline-start: 14px;
+                     //  white-space: nowrap;
                      @include transition(all 0.5s ease-in-out 0s);
                      @media (max-width: 999px) {
                          text-align: center;
@@ -659,6 +669,7 @@
                              height: 22px;
                              background-color: $red;
                              @media (max-width: 999px) {
+                                 display: none;
                                  top: auto;
                                  bottom: -8px;
                                  width: $fullwidth;
@@ -710,12 +721,16 @@
                      .title {
                          font-size: 23px;
                          color: $dark;
+                         @media (max-width: 767px) {
+                             font-size: 20px;
+                         }
                      }
                      p {
                          font-size: 19px;
                          color: #4F5D75;
                          @media (max-width: 999px) {
                              font-size: 13px;
+                             line-height: 160%;
                          }
                      }
                  }
@@ -723,6 +738,9 @@
                      width: $fullwidth;
                      color: #4F5D75;
                      margin-bottom: $com-spacing-4;
+                     @media (max-width: 999px) {
+                         line-height: 160%;
+                     }
                  }
                  .bottom {
                      width: $fullwidth;
@@ -885,7 +903,8 @@
          height: 51px;
          @media (max-width: 999px) {
              min-width: inherit;
-             height: auto;
+             height: 41px;
+             padding-inline: $com-spacing-2;
          }
      }
      .btn-continue,
@@ -903,6 +922,8 @@
          @media (max-width: 999px) {
              min-width: inherit;
              height: auto;
+             height: 41px;
+             padding-inline: $com-spacing-2;
          }
      }
      .survey-container,
@@ -926,6 +947,7 @@
          }
          .text {
              font-weight: 500;
+             line-height: 160%;
          }
          .question-block {
              margin-top: $com-spacing-7;
@@ -952,6 +974,8 @@
                      border: 1.5px solid transparent;
                      gap: 12px;
                      transition: 0.16s ease;
+                     text-align: start;
+                     line-height: 150%;
                      &:hover,
                      &.selected {
                          border-color: #3B82F6;
@@ -1145,10 +1169,10 @@
                  grid-template-columns: repeat(1, 1fr);
              }
              .info-box {
-                 display: flex;
-                 flex-direction: column;
-                 justify-content: center;
-                 gap: $com-spacing-2;
+                 //  display: flex;
+                 //  flex-direction: column;
+                 //  justify-content: center;
+                 //  gap: $com-spacing-2;
                  background: #EBF2F7;
                  border: 1px solid #D4E2EC;
                  border-radius: 8px;
@@ -1157,14 +1181,21 @@
                      padding: $com-spacing-4;
                  }
                  .info-question {
+                     display: block;
                      font-size: 13px;
                      font-weight: 600;
                      color: #5C6F84;
+                     margin-top: $com-spacing-2;
                  }
                  .info-answer {
+                     display: block;
                      font-size: 18px;
                      font-weight: 700;
                      color: #09121F;
+                     margin-top: $com-spacing-2;
+                     @media (max-width: 999px) {
+                         line-height: 23px;
+                     }
                  }
              }
          }
@@ -1294,6 +1325,9 @@
              }
              .text {
                  color: #64748B;
+                 @media (max-width: 999px) {
+                     line-height: 160%;
+                 }
              }
          }
      }
@@ -1609,6 +1643,11 @@
  }
  
  .book-appointment {
+     .title {
+         @media (max-width: 999px) {
+             line-height: 33px;
+         }
+     }
      .faq-list {
          display: grid;
          grid-template-columns: repeat(2, 1fr);
@@ -1756,6 +1795,7 @@
              gap: $com-spacing-4;
              @media (max-width: 767px) {
                  align-items: flex-start;
+                 padding: 18px;
              }
              .imp-right {
                  display: flex;
@@ -1917,7 +1957,8 @@
          }
      }
      .footext {
-         font-size: 12;
+         font-size: 12px;
+         line-height: 160%;
          text-align: center;
          margin-top: $com-spacing-8;
          color: #5C6E88;
@@ -1934,14 +1975,14 @@
      background: linear-gradient(180deg, #051329 0%, #0A203F 100%);
      @media (max-width: 999px) {
          display: block;
-         padding: $com-spacing-6;
+         padding: $com-spacing-6 $zero;
      }
      .container {
          display: grid;
          grid-template-columns: 1fr 320px;
          gap: 80px;
          @media (max-width: 1199px) {
-             grid-template-columns: 1fr 600px;
+             grid-template-columns: 1fr 279px;
              gap: 40px;
          }
          @media (max-width: 999px) {

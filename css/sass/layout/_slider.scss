@@ -211,11 +211,21 @@
     &::before {
         display: none;
     }
+    .title {
+        @media (max-width: 1366px) {
+            br {
+                display: none;
+            }
+        }
+    }
     .textquestions {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
         gap: $com-spacing-4;
+        @media (max-width: 767px) {
+            line-height: 100%;
+        }
         .q-text {
             display: flex;
             align-items: center;

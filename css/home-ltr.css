@@ -336,11 +336,17 @@
       display: none; }
   .hero-assessment::before {
     display: none; }
+  @media (max-width: 1366px) {
+    .hero-assessment .title br {
+      display: none; } }
   .hero-assessment .textquestions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 16px; }
+    @media (max-width: 767px) {
+      .hero-assessment .textquestions {
+        line-height: 100%; } }
     .hero-assessment .textquestions .q-text {
       display: flex;
       align-items: center;
