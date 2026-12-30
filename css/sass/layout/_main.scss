@@ -727,19 +727,21 @@
                      }
                      p {
                          font-size: 19px;
+                             line-height: 160%;
                          color: #4F5D75;
                          @media (max-width: 999px) {
                              font-size: 13px;
-                             line-height: 160%;
+                         
                          }
                      }
                  }
                  .text {
                      width: $fullwidth;
                      color: #4F5D75;
+                      line-height: 160%;
                      margin-bottom: $com-spacing-4;
                      @media (max-width: 999px) {
-                         line-height: 160%;
+                        
                      }
                  }
                  .bottom {
@@ -1186,6 +1188,7 @@
                      font-weight: 600;
                      color: #5C6F84;
                      margin-top: $com-spacing-2;
+                      line-height: 160%
                  }
                  .info-answer {
                      display: block;
@@ -1325,8 +1328,9 @@
              }
              .text {
                  color: #64748B;
+                      line-height: 160%;
                  @media (max-width: 999px) {
-                     line-height: 160%;
+                
                  }
              }
          }
@@ -1409,6 +1413,7 @@
              .tols {
                  color: #A0AEC0;
                  font-size: 12px;
+                 line-height: 160%
              }
              .duration-pill {
                  @include flex;
@@ -1418,6 +1423,7 @@
                  font-size: 12px;
                  font-weight: 700;
                  color: $white;
+                     white-space: nowrap;
              }
          }
          .days-pane {
@@ -1627,6 +1633,7 @@
                  .info-question {
                      line-height: 20px;
                      font-size: 14px;
+                    
                  }
                  .num-circle {
                      @include flex;
